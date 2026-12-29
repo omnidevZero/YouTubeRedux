@@ -1,0 +1,399 @@
+{
+	"language": {
+		"en": "Language:"
+	},
+
+	"exportImport": {
+		"en": "Export/import YouTube Redux configuration"
+	},
+	"exportFile": {
+		"en": "EXPORT TO FILE"
+	},
+	"exportClipboard": {
+		"en": "EXPORT TO CLIPBOARD"
+	},
+
+	"import": {
+		"en": "IMPORT"
+	},
+	"importFile": {
+		"en": "IMPORT FROM FILE"
+	},
+	"importClipboard": {
+		"en": "IMPORT FROM CLIPBOARD"
+	},
+
+	"copy": {
+		"en": "COPY"
+	},
+
+	"outdatedBrowser": {
+		"en": "Current version of your browser is significantly outdated. Some features (like changing logo or certain styles) may not work correctly."
+	},
+	"github": {
+		"en": "GitHub repository"
+	},
+	"configExpImp": {
+		"en": "Export/import config"
+	},
+	"restore": {
+		"en": "Restore defaults"
+	},
+	"visitYoutube": {
+		"en": "PLEASE VISIT YOUTUBE IN ORDER TO CHANGE SETTINGS"
+	},
+
+	"general": {
+		"en": "General"
+	},
+	"numVids": {
+		"en": "Number of video thumbnails per row"
+	},
+	"numVidsAffects": {
+		"en": "Affects home, channel and subscriptions pages"
+	},
+	"extraLayout": {
+		"en": "Extra layout changes"
+	},
+	"classicStyles": {
+		"en": "Adds more classic styles to multiple pages in order to match the old layout more closely."
+	},
+	"incompatibility": {
+		"en": "Disabling this setting may cause incompatibility with other settings."
+	},
+	"commentsStyle": {
+		"en": "Restore old comments styles"
+	},
+	"darkerRed": {
+		"en": "Use darker red color"
+	},
+	"noScaling": {
+		"en": "No homepage scaling"
+	},
+	"noScalingTooltip": {
+		"en": "When enabled it will prevent reducing empty space at the sides of the homepage which scales down with window size - page will retain its left/right padding."
+	},
+	"sidebar": {
+		"en": "Additional sidebar changes"
+	},
+	"playlistGrouping": {
+		"en": "Playlists grouping on homepage"
+	},
+	"strictGrouping": {
+		"en": "Strict grouping"
+	},
+	"strictGroupingTooltip": {
+		"en": "While scrolling down the homepage, newly found playlists will be automatically grouped with others."
+	},
+
+	"videoPage": {
+		"en": "Video Page"
+	},
+	"smallPlayer": {
+		"en": "Use small video player"
+	},
+	"custom": {
+		"en": "Custom..."
+	},
+	"smallPlayerTooltip": {
+		"en": "Player height displayed here is calculated for 16:9 aspect ratio and is based on width value. Actual height may differ based on your display."
+	},
+	"pillarboxing": {
+		"en": "Use pillarboxing"
+	},
+	"pillarboxingTooltip": {
+		"en": "Adds black bars to the sides of low aspect ratio videos (e.g. 4:3)."
+	},
+	"altLayout": {
+		"en": "Use alternative video page layout"
+	},
+	"altLayoutTooltip1": {
+		"en": "Positions video title and channel info above the player and rearranges buttons below the player. Best used with 'Use dark theme for playlists' option disabled."
+	},
+	"altLayoutTooltip2": {
+		"en": "Rearranging buttons is currently not compatible with Return YouTube Dislike."
+	},
+	"rearrangeLikes": {
+		"en": "Also rearrange likes/dislikes"
+	},
+	"disableInfiniteScrolling": {
+		"en": "Disable infinite scrolling"
+	},
+	"disableInfiniteScrollingTooltip": {
+		"en": "Limits displayed comments and related videos to 20 items. More will load upon clicking the 'SHOW MORE' button."
+	},
+	"autoConfirm": {
+		"en": "Auto confirm 'Video paused' popup"
+	},
+	"showRawValues": {
+		"en": "Show precise values for likes/dislikes"
+	},
+	"showRawValuesTooltip": {
+		"en": "E.g.: changes the displayed value of likes from 6K to 6312."
+	},
+	"classicLikesColors": {
+		"en": "Use green/red colors for likes/dislikes bar"
+	},
+	"classicLikesIconColors": {
+		"en": "Use green/red colors for likes/dislikes buttons"
+	},
+	"classicLikesStyle": {
+		"en": "Use old icons for likes/dislikes"
+	},
+	"darkPlaylist": {
+		"en": "Use dark theme for playlists"
+	},
+	"immersiveFullscreen": {
+		"en": "Immersive fullscreen mode"
+	},
+	"immersiveFullscreenTooltip": {
+		"en": "While in fullscreen mode hides everything besides the exit button."
+	},
+	"trueFullscreen": {
+		"en": "True fullscreen mode"
+	},
+	"trueFullscreenTooltip": {
+		"en": "Prevents scrolling while in fullscreen mode."
+	},
+	"subBorder": {
+		"en": "Add border around subscribers count"
+	},
+	"trimSubs": {
+		"en": "Trim subscribers count"
+	},
+	"trimSubsTooltip": {
+		"en": "Trims the subscribers count text so that it only contains the number. May not be compatible with all languages."
+	},
+	"trimViews": {
+		"en": "Trim view count"
+	},
+	"altStrings": {
+		"en": "Use alternative video page strings"
+	},
+	"altStringsTooltip": {
+		"en": "Changes 'Save' button to 'Add to', adds 'Published on' to the upload date (will conflict with stream start date). Modified strings will be in English."
+	},
+	"noPlayerActionAnimations": {
+		"en": "Disable video player action animations"
+	},
+	"noPlayerActionAnimationsTooltip": {
+		"en": "Hide animations when pausing, resuming and skipping forward/backward (displayed in the center of the player)."
+	},
+	"moveAutoplay": {
+		"en": "Move Auto-play back to related videos"
+	},
+	"disableMiniplayer": {
+		"en": "Disable miniplayer"
+	},
+
+	"misc": {
+		"en": "Misc"
+	},
+	"compatibleDislikesRe": {
+		"en": "Return YouTube Dislike compatibility"
+	},
+	"compatibleDislikesReTooltip": {
+		"en": "\nMakes video page compatible with Return YouTube Dislike extension. Disable when experiencing issues with dislikes counter or bar."
+	},
+	"redirectShorts": {
+		"en": "Redirect shorts to default video page"
+	},
+	"oldIcons": {
+		"en": "Restore old icons"
+	},
+	"oldIconsTooltip": {
+		"en": "Changes current flat/hollow icons to their old inverted/filled versions. Affects sidebar, video page, header icons and more."
+	},
+	"altUploadIcon": {
+		"en": "Use old upload icon"
+	},
+	"extraChannel": {
+		"en": "Extra channel page changes"
+	},
+	"squareAvatar": {
+		"en": "Make own avatar square shaped"
+	},
+	"squareSubs": {
+		"en": "Make subs avatars square shaped"
+	},
+	"squareSearch": {
+		"en": "Make avatars in search results square shaped"
+	},
+	"squareComments": {
+		"en": "Make avatars in comments square shaped"
+	},
+	"altLoader": {
+		"en": "Use alternative video loader"
+	},
+	"altLoaderSmaller": {
+		"en": "Smaller!"
+	},
+	"customTitleFont": {
+		"en": "Custom video title font"
+	},
+	"collapseSidebar": {
+		"en": "Fully collapse sidebar on homepage"
+	},
+	"disableVideoPreview": {
+		"en": "Disable video preview"
+	},
+	"disableVideoPreviewTooltip": {
+		"en": "Hovering over video thumbnails will no longer play a short preview."
+	},
+	"autoExpandSidebarSections": {
+		"en": "Auto expand sidebar sections"
+	},
+	"ignoreAmbientAdjustment": {
+		"en": "Ignore adjusting to Ambient Mode"
+	},
+	"ignoreAmbientAdjustmentTooltip": {
+		"en": "When enabled the extension will no longer adjust the main window's background to be visually compatible with video player's Ambient Mode."
+	},
+	"showChangelog": {
+		"en": "Show {link} on updates"
+	},
+	"changelog": {
+		"en": "changelog"
+	},
+
+	"rearrangeInfo2": {
+		"en": "Recreate old video page layout"
+	},
+	"rearrangeInfo2Tooltip": {
+		"en": "Unchecking this option will disable video page layout rearrangement caused by YouTube Redux - Polymer (modern/default) layout will be used."
+	},
+	"logo": {
+		"en": "Logo"
+	},
+	"favicon": {
+		"en": "Favicon"
+	},
+	"videoFilter": {
+		"en": "Video filter settings"
+	},
+	"videoFilterTooltip": {
+		"en": "• Mini scales all filters down.\n• No home: hides video filters on homepage\n• No video: hides video filters on video page"
+	},
+	"mini": {
+		"en": "Mini"
+	},
+	"noHome": {
+		"en": "No home"
+	},
+	"noVideo": {
+		"en": "No video"
+	},
+	"completedSettingsTutorial": {
+		"en": "User has completed settings tutorial"
+	},
+
+	"featureVis": {
+		"en": [
+			"If not enabled:\n",
+			"• Shorts - removes the button from homepage and hides shorts in search results\n",
+			"• Related videos age - removes this info (time since upload date) from related videos\n",
+			"• Auto-play - removes the button from video player controls\n",
+			"• Play on TV - removes the button from video player controls; AKA the Cast button which allows you to cast video to the paired TV\n",
+			"• Join - removes the button from channel actions under the video player\n",
+			"• Thanks - removes the button from video actions under the video player\n",
+			"• Channel avatars on homepage - no effect when 'Extra layout changes' setting is enabled, which already hides channel avatars\n",
+			"• Search with your voice - removes the button to the right of the search bar\n",
+			"• Description extras - removes all extra info from video description\n",
+			"• Video categories - removes this info from video description\n",
+			"• Country code - removes this info from YouTube logo\n",
+			"• Dislikes - removes the dislike button and count from video page\n",
+			"• Download - removes the button from video page<br />",
+			"• Chapters in description - removes the chapters section from video description\n",
+			"• Chapters in search - removes the chapters section from search results\n",
+			"• Heatmap - removes the heatmap from above the video progress bar\n",
+			"• Surveys - removes random surveys asking how would you rate certain videos and nudges for features activation\n",
+			"• Homepage avatars - removes homepage channel avatars below video thumbnails\n",
+			"• Mix Thumbnail Stack - removes visual indicators on top of video thumbnails that show it's a mix\n",
+			"• Click animations - removes background animations of buttons when clicking on them (shadow, ripple, filleffects etc.)\n",
+			"• Hashtags - removes hashtag links from video title and/or description header\n",
+			"• Ticket shelf - removes ticket shelf section from video page\n",
+			"• AI summary - removes AI summary section from video page\n",
+			"• End Screen - removes end screen cards (thumbnails linking to other creator's videos) from the end of a video\n",
+			"• Extra search categories - removes categories like 'Channels new to you', 'Previously watched', 'From related searches' from search results"
+		]
+	},
+
+	"hideShorts": {
+		"en": "Shorts"
+	},
+	"hideRelatedVideoAgeRe": {
+		"en": "Related videos age"
+	},
+	"hideAutoplayButton": {
+		"en": "Auto-play"
+	},
+	"hideVoiceSearch": {
+		"en": "Search with your voice"
+	},
+	"hideCastButton": {
+		"en": "Play on TV"
+	},
+	"hideJoinButton": {
+		"en": "Join"
+	},
+	"hideThanks": {
+		"en": "Thanks"
+	},
+	"hideDescriptionExtras": {
+		"en": "Description extras"
+	},
+	"hideVideoCategory": {
+		"en": "Video categories"
+	},
+	"hideChaptersInDescription": {
+		"en": "Chapters in description"
+	},
+	"hideChaptersInSearch": {
+		"en": "Chapters in search"
+	},
+	"hideCountryCode": {
+		"en": "Country code"
+	},
+	"hideDislikes": {
+		"en": "Dislikes"
+	},
+	"hideDownload": {
+		"en": "Download"
+	},
+	"hideHeatmap": {
+		"en": "Heatmap"
+	},
+	"hideSurveys": {
+		"en": "Surveys"
+	},
+	"hideHomeChannelAvatars": {
+		"en": "Homepage avatars"
+	},
+	"hideMixTopStack": {
+		"en": "Mix Thumbnail Stack"
+	},
+	"hideClickAnimations": {
+		"en": "Click animations"
+	},
+	"hideHashtags": {
+		"en": "Hashtags"
+	},
+	"hideTicketShelf": {
+		"en": "Ticket shelf"
+	},
+	"hideAISummary": {
+		"en": "AI summary"
+	},
+	"hideEndScreen": {
+		"en": "End Screen"
+	},
+	"hideExtraSearchCategories": {
+		"en": "Extra search categories"
+	},
+	"youre": {
+		"en": "❤️ YOU'RE"
+	},
+	"awesome": {
+		"en": "AWESOME ❤️"
+	}
+}
