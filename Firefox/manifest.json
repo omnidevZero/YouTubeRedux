@@ -4,6 +4,7 @@
 	"description": "Replicate old YouTube look and features within the modern layout!",
 	"permissions": ["activeTab", "storage"],
 	"optional_permissions": ["downloads"],
+	"default_locale": "en",
 	"browser_action": {
 		"default_popup": "popup.html",
 		"default_icon": {
