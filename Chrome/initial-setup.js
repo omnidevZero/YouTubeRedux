@@ -4,96 +4,98 @@ let aspectRatio = (window.screen.width / window.screen.height).toFixed(2);
 let logoExtension;
 let browser = chrome || browser;
 const defaultSettings = {
-	"completedSettingsTutorial": false,
-	"gridItems": 6, 
-	"hideAutoplayButton": false, 
-	"hideCastButton": false,
-	"darkPlaylist": true, 
-	"smallPlayer": true, 
-	"smallPlayerWidth": 853, 
-	"showRawValues": true, 
-	"classicLikesColors": false, 
-	"autoConfirm": true, 
-	"disableInfiniteScrolling": false, 
-	"blackBars": true, 
-	"rearrangeInfo2": true, 
-	"classicLogoChoice": 2017, 
-	"filterMainRe": false, 
-	"filterVideo": true, 
-	"filterMiniRe": true, 
-	"extraLayout": true, 
-	"darkerRed": false, 
-	"immersiveFullscreen": false, 
-	"trueFullscreen": false, 
-	"favicon": 3,
-	"squareAvatar": true, 
-	"squareSubs": true,
-	"noHomeScalingRe": true, 
-	"squareSearch": true, 
-	"squareComments": true,
-	"extraSidebarStyles": true, 
-	"altVideoLayout": false, 
-	"altVideoLayoutExtra": false, 
-	"playlistsFirst": true, 
-	"sortFoundPlaylists": true, 
-	"customTitleFont": false, 
-	"titleFontValue": "Arial", 
-	"hideVoiceSearch": false, 
-	"subBorder": true,
-	"classicLikesStyle": true,
-	"classicLikesIconColors": false,
-	"hideJoinButton": false,
-	"trimSubs": false,
-	"trimViews": false,
-	"altStrings": false,
-	"extraChannel": true,
-	"noPlayerActionAnimations": false,
-	"altLoader": false,
-	"altLoaderSmaller": false,
-	"showChangelog": true,
-	"oldIcons": true,
-	"extraComments": true,
-	"collapseSidebar": false,
-	"hideShorts": true,
-	"hideRelatedVideoAgeRe": false,
-	"hideVideoCategory": true,
-	"hideDescriptionExtras": false,
-	"moveAutoplay": true,
-	"disableMiniplayer": false,
-	"hideCountryCode": false,
-	"disableVideoPreview": false,
-	"autoExpandSidebarSections": false,
-	"compatibleDislikesRe": true,
-	"hideDislikes": false,
-	"hideDownload": false,
-	"hideChaptersInSearch": true,
-	"hideChaptersInDescription": true,
-	"hideHeatmap": false,
-	"hideSurveys": true,
-	"hideHomeChannelAvatars": true,
-	"hideMixTopStack": true,
-	"ignoreAmbientAdjustment": false,
-	"hideClickAnimations": true,
-	"hideHashtags": true,
-	"altUploadIcon": true,
-	"hideTicketShelf": true,
-	"hideAISummary": true,
-	"hideEndScreen": false,
-	"hideExtraSearchCategories": true
+	completedSettingsTutorial: false,
+	gridItems: 6,
+	hideAutoplayButton: false,
+	hideCastButton: false,
+	darkPlaylist: true,
+	smallPlayer: true,
+	smallPlayerWidth: 853,
+	showRawValues: true,
+	classicLikesColors: false,
+	autoConfirm: true,
+	disableInfiniteScrolling: false,
+	blackBars: true,
+	rearrangeInfo2: true,
+	classicLogoChoice: 2017,
+	filterMainRe: false,
+	filterVideo: true,
+	filterMiniRe: true,
+	extraLayout: true,
+	darkerRed: false,
+	immersiveFullscreen: false,
+	trueFullscreen: false,
+	favicon: 3,
+	squareAvatar: true,
+	squareSubs: true,
+	noHomeScalingRe: true,
+	squareSearch: true,
+	squareComments: true,
+	extraSidebarStyles: true,
+	altVideoLayout: false,
+	altVideoLayoutExtra: false,
+	playlistsFirst: true,
+	sortFoundPlaylists: true,
+	customTitleFont: false,
+	titleFontValue: 'Arial',
+	hideVoiceSearch: false,
+	subBorder: true,
+	classicLikesStyle: true,
+	classicLikesIconColors: false,
+	hideJoinButton: false,
+	trimSubs: false,
+	trimViews: false,
+	altStrings: false,
+	extraChannel: true,
+	noPlayerActionAnimations: false,
+	altLoader: false,
+	altLoaderSmaller: false,
+	showChangelog: true,
+	oldIcons: true,
+	extraComments: true,
+	collapseSidebar: false,
+	hideShorts: true,
+	hideRelatedVideoAgeRe: false,
+	hideVideoCategory: true,
+	hideDescriptionExtras: false,
+	moveAutoplay: true,
+	disableMiniplayer: false,
+	hideCountryCode: false,
+	disableVideoPreview: false,
+	autoExpandSidebarSections: false,
+	compatibleDislikesRe: true,
+	hideDislikes: false,
+	hideDownload: false,
+	hideChaptersInSearch: true,
+	hideChaptersInDescription: true,
+	hideHeatmap: false,
+	hideSurveys: true,
+	hideHomeChannelAvatars: true,
+	hideMixTopStack: true,
+	ignoreAmbientAdjustment: false,
+	hideClickAnimations: true,
+	hideHashtags: true,
+	altUploadIcon: true,
+	hideTicketShelf: true,
+	hideAISummary: true,
+	hideEndScreen: false,
+	hideExtraSearchCategories: true,
 };
 
 initiate();
 
 function initiate() {
-	browser.storage.sync.get(['reduxSettings'], function(result) {
+	browser.storage.sync.get(['reduxSettings'], function (result) {
 		if (Object.keys(result).length == 0) {
-			browser.storage.sync.set({reduxSettings: defaultSettings});
+			browser.storage.sync.set({ reduxSettings: defaultSettings });
 			reduxSettings = defaultSettings;
 		} else {
 			//check which default settings are missing (e.g. due to updates) and add them
-			for (let i in defaultSettings) { //loop through default settings
+			for (let i in defaultSettings) {
+				//loop through default settings
 				let settingFound = false;
-				for (let j in result.reduxSettings) { //loop through current settings
+				for (let j in result.reduxSettings) {
+					//loop through current settings
 					if (i == j) {
 						settingFound = true;
 						break;
@@ -102,7 +104,7 @@ function initiate() {
 				if (!settingFound) {
 					log('YouTube Redux - missing setting ' + i + ' was added.');
 					result.reduxSettings[i] = defaultSettings[i];
-					browser.storage.sync.set({reduxSettings: result.reduxSettings});
+					browser.storage.sync.set({ reduxSettings: result.reduxSettings });
 				}
 			}
 			reduxSettings = result.reduxSettings; //reassign in case missing settings were added
@@ -115,10 +117,10 @@ function initiate() {
 	});
 
 	//display changelog if there was an update
-	browser.storage.sync.get(['queueDisplayChangelog'], function(result) {
+	browser.storage.sync.get(['queueDisplayChangelog'], function (result) {
 		const queueDisplayChangelog = result.queueDisplayChangelog;
 		if (queueDisplayChangelog) {
-			browser.runtime.sendMessage({ message: "displayChangelog" });
+			browser.runtime.sendMessage({ message: 'displayChangelog' });
 		}
 	});
 }
@@ -1424,8 +1426,8 @@ function addCustomStyles() {
 		// 	margin-bottom: 0px !important;
 		// }
 		// #redux-video-header {
-		// 	background-color: white; 
-		// 	padding: 8px 15px 2px 15px; 
+		// 	background-color: white;
+		// 	padding: 8px 15px 2px 15px;
 		// 	box-shadow: 0 1px 2px rgb(0 0 0 / 10%) !important;
 		// }
 		// html[dark] #redux-video-header {
@@ -1441,8 +1443,8 @@ function addCustomStyles() {
 		// `,
 		// altVideoLayoutExtra: `
 		// #info.ytd-video-primary-info-renderer > #menu-container #menu {
-		// 	color: var(--redux-spec-text-secondary); 
-		// 	justify-content: normal !important; 
+		// 	color: var(--redux-spec-text-secondary);
+		// 	justify-content: normal !important;
 		// 	margin-top: 1px;
 		// }
 		// #info.ytd-video-primary-info-renderer > #top-level-buttons ytd-toggle-button-renderer yt-formatted-string {
@@ -2788,7 +2790,7 @@ function addCustomStyles() {
 		ytd-two-column-search-results-renderer ytd-shelf-renderer {
 			display: none !important;
 		}
-		`
+		`,
 	};
 
 	function mergeOptions() {
@@ -2814,13 +2816,13 @@ function addCustomStyles() {
 		}
 		return mergedOptions;
 	}
-	let customStyle = document.createElement("style");
+	let customStyle = document.createElement('style');
 	customStyle.id = 'redux-style';
 	let customStyleInner = mergeOptions();
 	customStyle.appendChild(document.createTextNode(customStyleInner));
 	document.documentElement.append(customStyle);
 
-	if (reduxSettings.favicon != "3") changeFavicon(reduxSettings.favicon);
+	if (reduxSettings.favicon != '3') changeFavicon(reduxSettings.favicon);
 	// if (reduxSettings.oldIcons) changeIcons();
 
 	// function changeIcons() {
@@ -2847,13 +2849,13 @@ function addCustomStyles() {
 		}
 
 		let iconExtension = 'png';
-		if (iconNumber == "1") iconExtension = 'ico';
+		if (iconNumber == '1') iconExtension = 'ico';
 		const iconUrl = browser.runtime.getURL(`/images/favicon${iconNumber}.${iconExtension}`);
 		const linkElement = document.createElement('link');
 		linkElement.rel = 'icon';
 		linkElement.href = iconUrl;
 		document.head.prepend(linkElement);
 		document.querySelector('link[rel="shortcut icon"]').href = iconUrl;
-		document.querySelectorAll('link[rel="icon"]').forEach(element => element.href = iconUrl);
+		document.querySelectorAll('link[rel="icon"]').forEach((element) => (element.href = iconUrl));
 	}
 }

@@ -24,7 +24,6 @@ function addShowMore() {
 		}
 		this.remove();
 	});
-	
 
 	for (let i = 0; i < changesContainer.children.length; i++) {
 		const currentElement = changesContainer.children[i];
@@ -42,12 +41,12 @@ function addShowMore() {
 handleChangelog();
 addShowMore();
 
-chrome.storage.sync.get(['reduxSettings'], function(result) {
+chrome.storage.sync.get(['reduxSettings'], function (result) {
 	if (result) {
 		const settings = result.reduxSettings;
 		const changelogToggle = document.querySelector('input[name="showChangelog"]');
 		changelogToggle.checked = settings.showChangelog ? true : false;
-		changelogToggle.addEventListener('change', function() {
+		changelogToggle.addEventListener('change', function () {
 			settings.showChangelog = this.checked;
 			chrome.storage.sync.set({ reduxSettings: settings });
 		});

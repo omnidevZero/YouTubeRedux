@@ -1,0 +1,362 @@
+{
+  "language": {
+    "message": "Language:"
+  },
+  "exportImport": {
+    "message": "Export/import YouTube Redux configuration"
+  },
+  "exportFile": {
+    "message": "EXPORT TO FILE"
+  },
+  "exportClipboard": {
+    "message": "EXPORT TO CLIPBOARD"
+  },
+  "import": {
+    "message": "IMPORT"
+  },
+  "importFile": {
+    "message": "IMPORT FROM FILE"
+  },
+  "importClipboard": {
+    "message": "IMPORT FROM CLIPBOARD"
+  },
+  "copy": {
+    "message": "COPY"
+  },
+  "outdatedBrowser": {
+    "message": "Current version of your browser is significantly outdated. Some features (like changing logo or certain styles) may not work correctly."
+  },
+  "github": {
+    "message": "GitHub repository"
+  },
+  "configExpImp": {
+    "message": "Export/import config"
+  },
+  "restore": {
+    "message": "Restore defaults"
+  },
+  "visitYoutube": {
+    "message": "PLEASE VISIT YOUTUBE IN ORDER TO CHANGE SETTINGS"
+  },
+  "general": {
+    "message": "General"
+  },
+  "numVids": {
+    "message": "Number of video thumbnails per row"
+  },
+  "numVidsAffects": {
+    "message": "Affects home, channel and subscriptions pages"
+  },
+  "extraLayout": {
+    "message": "Extra layout changes"
+  },
+  "classicStyles": {
+    "message": "Adds more classic styles to multiple pages in order to match the old layout more closely."
+  },
+  "incompatibility": {
+    "message": "Disabling this setting may cause incompatibility with other settings."
+  },
+  "commentsStyle": {
+    "message": "Restore old comments styles"
+  },
+  "darkerRed": {
+    "message": "Use darker red color"
+  },
+  "noScaling": {
+    "message": "No homepage scaling"
+  },
+  "noScalingTooltip": {
+    "message": "When enabled it will prevent reducing empty space at the sides of the homepage which scales down with window size - page will retain its left/right padding."
+  },
+  "sidebar": {
+    "message": "Additional sidebar changes"
+  },
+  "playlistGrouping": {
+    "message": "Playlists grouping on homepage"
+  },
+  "strictGrouping": {
+    "message": "Strict grouping"
+  },
+  "strictGroupingTooltip": {
+    "message": "While scrolling down the homepage, newly found playlists will be automatically grouped with others."
+  },
+  "videoPage": {
+    "message": "Video Page"
+  },
+  "smallPlayer": {
+    "message": "Use small video player"
+  },
+  "custom": {
+    "message": "Custom..."
+  },
+  "smallPlayerTooltip": {
+    "message": "Player height displayed here is calculated for 16:9 aspect ratio and is based on width value. Actual height may differ based on your display."
+  },
+  "pillarboxing": {
+    "message": "Use pillarboxing"
+  },
+  "pillarboxingTooltip": {
+    "message": "Adds black bars to the sides of low aspect ratio videos (e.g. 4:3)."
+  },
+  "altLayout": {
+    "message": "Use alternative video page layout"
+  },
+  "altLayoutTooltip1": {
+    "message": "Positions video title and channel info above the player and rearranges buttons below the player. Best used with 'Use dark theme for playlists' option disabled."
+  },
+  "altLayoutTooltip2": {
+    "message": "Rearranging buttons is currently not compatible with Return YouTube Dislike."
+  },
+  "rearrangeLikes": {
+    "message": "Also rearrange likes/dislikes"
+  },
+  "disableInfiniteScrolling": {
+    "message": "Disable infinite scrolling"
+  },
+  "disableInfiniteScrollingTooltip": {
+    "message": "Limits displayed comments and related videos to 20 items. More will load upon clicking the 'SHOW MORE' button."
+  },
+  "autoConfirm": {
+    "message": "Auto confirm 'Video paused' popup"
+  },
+  "showRawValues": {
+    "message": "Show precise values for likes/dislikes"
+  },
+  "showRawValuesTooltip": {
+    "message": "E.g.: changes the displayed value of likes from 6K to 6312."
+  },
+  "classicLikesColors": {
+    "message": "Use green/red colors for likes/dislikes bar"
+  },
+  "classicLikesIconColors": {
+    "message": "Use green/red colors for likes/dislikes buttons"
+  },
+  "classicLikesStyle": {
+    "message": "Use old icons for likes/dislikes"
+  },
+  "darkPlaylist": {
+    "message": "Use dark theme for playlists"
+  },
+  "immersiveFullscreen": {
+    "message": "Immersive fullscreen mode"
+  },
+  "immersiveFullscreenTooltip": {
+    "message": "While in fullscreen mode hides everything besides the exit button."
+  },
+  "trueFullscreen": {
+    "message": "True fullscreen mode"
+  },
+  "trueFullscreenTooltip": {
+    "message": "Prevents scrolling while in fullscreen mode."
+  },
+  "subBorder": {
+    "message": "Add border around subscribers count"
+  },
+  "trimSubs": {
+    "message": "Trim subscribers count"
+  },
+  "trimSubsTooltip": {
+    "message": "Trims the subscribers count text so that it only contains the number. May not be compatible with all languages."
+  },
+  "trimViews": {
+    "message": "Trim view count"
+  },
+  "altStrings": {
+    "message": "Use alternative video page strings"
+  },
+  "altStringsTooltip": {
+    "message": "Changes 'Save' button to 'Add to', adds 'Published on' to the upload date (will conflict with stream start date). Modified strings will be in English."
+  },
+  "noPlayerActionAnimations": {
+    "message": "Disable video player action animations"
+  },
+  "noPlayerActionAnimationsTooltip": {
+    "message": "Hide animations when pausing, resuming and skipping forward/backward (displayed in the center of the player)."
+  },
+  "moveAutoplay": {
+    "message": "Move Auto-play back to related videos"
+  },
+  "disableMiniplayer": {
+    "message": "Disable miniplayer"
+  },
+  "misc": {
+    "message": "Misc"
+  },
+  "compatibleDislikesRe": {
+    "message": "Return YouTube Dislike compatibility"
+  },
+  "compatibleDislikesReTooltip": {
+    "message": "\nMakes video page compatible with Return YouTube Dislike extension. Disable when experiencing issues with dislikes counter or bar."
+  },
+  "redirectShorts": {
+    "message": "Redirect shorts to default video page"
+  },
+  "oldIcons": {
+    "message": "Restore old icons"
+  },
+  "oldIconsTooltip": {
+    "message": "Changes current flat/hollow icons to their old inverted/filled versions. Affects sidebar, video page, header icons and more."
+  },
+  "altUploadIcon": {
+    "message": "Use old upload icon"
+  },
+  "extraChannel": {
+    "message": "Extra channel page changes"
+  },
+  "squareAvatar": {
+    "message": "Make own avatar square shaped"
+  },
+  "squareSubs": {
+    "message": "Make subs avatars square shaped"
+  },
+  "squareSearch": {
+    "message": "Make avatars in search results square shaped"
+  },
+  "squareComments": {
+    "message": "Make avatars in comments square shaped"
+  },
+  "altLoader": {
+    "message": "Use alternative video loader"
+  },
+  "altLoaderSmaller": {
+    "message": "Smaller!"
+  },
+  "customTitleFont": {
+    "message": "Custom video title font"
+  },
+  "collapseSidebar": {
+    "message": "Fully collapse sidebar on homepage"
+  },
+  "disableVideoPreview": {
+    "message": "Disable video preview"
+  },
+  "disableVideoPreviewTooltip": {
+    "message": "Hovering over video thumbnails will no longer play a short preview."
+  },
+  "autoExpandSidebarSections": {
+    "message": "Auto expand sidebar sections"
+  },
+  "ignoreAmbientAdjustment": {
+    "message": "Ignore adjusting to Ambient Mode"
+  },
+  "ignoreAmbientAdjustmentTooltip": {
+    "message": "When enabled the extension will no longer adjust the main window's background to be visually compatible with video player's Ambient Mode."
+  },
+  "showChangelog": {
+    "message": "Show {link} on updates"
+  },
+  "changelog": {
+    "message": "changelog"
+  },
+  "rearrangeInfo2": {
+    "message": "Recreate old video page layout"
+  },
+  "rearrangeInfo2Tooltip": {
+    "message": "Unchecking this option will disable video page layout rearrangement caused by YouTube Redux - Polymer (modern/default) layout will be used."
+  },
+  "logo": {
+    "message": "Logo"
+  },
+  "favicon": {
+    "message": "Favicon"
+  },
+  "videoFilter": {
+    "message": "Video filter settings"
+  },
+  "videoFilterTooltip": {
+    "message": "• Mini scales all filters down.\n• No home: hides video filters on homepage\n• No video: hides video filters on video page"
+  },
+  "mini": {
+    "message": "Mini"
+  },
+  "noHome": {
+    "message": "No home"
+  },
+  "noVideo": {
+    "message": "No video"
+  },
+  "completedSettingsTutorial": {
+    "message": "User has completed settings tutorial"
+  },
+  "featureVis": {
+    "message": "If not enabled:\n• Shorts - removes the button from homepage and hides shorts in search results\n• Related videos age - removes this info (time since upload date) from related videos\n• Auto-play - removes the button from video player controls\n• Play on TV - removes the button from video player controls; AKA the Cast button which allows you to cast video to the paired TV\n• Join - removes the button from channel actions under the video player\n• Thanks - removes the button from video actions under the video player\n• Channel avatars on homepage - no effect when 'Extra layout changes' setting is enabled, which already hides channel avatars\n• Search with your voice - removes the button to the right of the search bar\n• Description extras - removes all extra info from video description\n• Video categories - removes this info from video description\n• Country code - removes this info from YouTube logo\n• Dislikes - removes the dislike button and count from video page\n• Download - removes the button from video page<br />• Chapters in description - removes the chapters section from video description\n• Chapters in search - removes the chapters section from search results\n• Heatmap - removes the heatmap from above the video progress bar\n• Surveys - removes random surveys asking how would you rate certain videos and nudges for features activation\n• Homepage avatars - removes homepage channel avatars below video thumbnails\n• Mix Thumbnail Stack - removes visual indicators on top of video thumbnails that show it's a mix\n• Click animations - removes background animations of buttons when clicking on them (shadow, ripple, filleffects etc.)\n• Hashtags - removes hashtag links from video title and/or description header\n• Ticket shelf - removes ticket shelf section from video page\n• AI summary - removes AI summary section from video page\n• End Screen - removes end screen cards (thumbnails linking to other creator's videos) from the end of a video\n• Extra search categories - removes categories like 'Channels new to you', 'Previously watched', 'From related searches' from search results"
+  },
+  "hideShorts": {
+    "message": "Shorts"
+  },
+  "hideRelatedVideoAgeRe": {
+    "message": "Related videos age"
+  },
+  "hideAutoplayButton": {
+    "message": "Auto-play"
+  },
+  "hideVoiceSearch": {
+    "message": "Search with your voice"
+  },
+  "hideCastButton": {
+    "message": "Play on TV"
+  },
+  "hideJoinButton": {
+    "message": "Join"
+  },
+  "hideThanks": {
+    "message": "Thanks"
+  },
+  "hideDescriptionExtras": {
+    "message": "Description extras"
+  },
+  "hideVideoCategory": {
+    "message": "Video categories"
+  },
+  "hideChaptersInDescription": {
+    "message": "Chapters in description"
+  },
+  "hideChaptersInSearch": {
+    "message": "Chapters in search"
+  },
+  "hideCountryCode": {
+    "message": "Country code"
+  },
+  "hideDislikes": {
+    "message": "Dislikes"
+  },
+  "hideDownload": {
+    "message": "Download"
+  },
+  "hideHeatmap": {
+    "message": "Heatmap"
+  },
+  "hideSurveys": {
+    "message": "Surveys"
+  },
+  "hideHomeChannelAvatars": {
+    "message": "Homepage avatars"
+  },
+  "hideMixTopStack": {
+    "message": "Mix Thumbnail Stack"
+  },
+  "hideClickAnimations": {
+    "message": "Click animations"
+  },
+  "hideHashtags": {
+    "message": "Hashtags"
+  },
+  "hideTicketShelf": {
+    "message": "Ticket shelf"
+  },
+  "hideAISummary": {
+    "message": "AI summary"
+  },
+  "hideEndScreen": {
+    "message": "End Screen"
+  },
+  "hideExtraSearchCategories": {
+    "message": "Extra search categories"
+  },
+  "youre": {
+    "message": "❤️ YOU'RE"
+  },
+  "awesome": {
+    "message": "AWESOME ❤️"
+  }
+}
