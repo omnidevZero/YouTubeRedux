@@ -19,10 +19,7 @@ let YTReduxURLSearch;
 let confirmInterval;
 aspectRatio = (window.screen.width / window.screen.height).toFixed(2);
 playerSize = {};
-playerSize.width =
-	reduxSettings.smallPlayerWidth == undefined
-		? 853
-		: reduxSettings.smallPlayerWidth;
+playerSize.width = reduxSettings.smallPlayerWidth == undefined ? 853 : reduxSettings.smallPlayerWidth;
 playerSize.height = Math.ceil(playerSize.width / aspectRatio);
 let observerComments;
 let observerRelated;
@@ -39,29 +36,17 @@ function delay(ms) {
 
 function confirmIt() {
 	let confirmButton =
-		document.querySelector(
-			'paper-dialog > yt-confirm-dialog-renderer > div:last-child > div > #confirm-button'
-		) ||
-		document.querySelector(
-			'ytd-popup-container  yt-confirm-dialog-renderer > #main > div.buttons > #confirm-button'
-		);
+		document.querySelector('paper-dialog > yt-confirm-dialog-renderer > div:last-child > div > #confirm-button') ||
+		document.querySelector('ytd-popup-container  yt-confirm-dialog-renderer > #main > div.buttons > #confirm-button');
 	if (!confirmButton) return;
 	let buttonParent = confirmButton.closest('tp-yt-paper-dialog');
 	let buttonParentVisible = buttonParent.style.display !== 'none';
-	let buttonVisible = document.querySelector(
-		'ytd-popup-container tp-yt-paper-dialog:not([aria-hidden="true"])'
-	);
+	let buttonVisible = document.querySelector('ytd-popup-container tp-yt-paper-dialog:not([aria-hidden="true"])');
 	let popupElement = document.querySelector(
 		'ytd-popup-container yt-confirm-dialog-renderer > #main > div.buttons > yt-button-renderer'
 	);
-	let popupTypeCheck =
-		popupElement == null ? false : popupElement.hasAttribute('hidden');
-	if (
-		confirmButton != null &&
-		!!buttonVisible &&
-		popupTypeCheck &&
-		buttonParentVisible
-	) {
+	let popupTypeCheck = popupElement == null ? false : popupElement.hasAttribute('hidden');
+	if (confirmButton != null && !!buttonVisible && popupTypeCheck && buttonParentVisible) {
 		confirmButton.click();
 		document.querySelector('video').play();
 		//log('Clicked at: ' + new Date());
@@ -106,22 +91,10 @@ function alignItems() {
 		'#columns > #primary > #primary-inner #info ytd-video-primary-info-renderer'
 	);
 	let flexPadding = 16;
-	let calcPadding = Math.floor(
-		playerElement.getBoundingClientRect().left - flexPadding
-	);
+	let calcPadding = Math.floor(playerElement.getBoundingClientRect().left - flexPadding);
 
-	if (
-		calcPadding <= 0 ||
-		calcPadding >= 1000 ||
-		playerElement == null ||
-		content == null ||
-		videoInfoElement == null
-	) {
-		waitForElement(
-			'#columns > #primary > #primary-inner #info ytd-video-primary-info-renderer',
-			10,
-			alignItems
-		);
+	if (calcPadding <= 0 || calcPadding >= 1000 || playerElement == null || content == null || videoInfoElement == null) {
+		waitForElement('#columns > #primary > #primary-inner #info ytd-video-primary-info-renderer', 10, alignItems);
 		return;
 	} else if (!isTheater() && !isFullscreen()) {
 		const reduxAlignElement = document.querySelector('#redux-style-align');
@@ -163,12 +136,8 @@ function changeLikesCounter() {
 			'#above-the-fold #segmented-like-button button, #above-the-fold like-button-view-model button'
 		);
 		if (likesButton) {
-			let likesText = likesButton.querySelector(
-				'.ytSpecButtonShapeNextButtonTextContent'
-			);
-			let rawLikes = likesButton
-				.getAttribute('aria-label')
-				?.match(/(?=\d).*(?<=\d)/g)
+			let likesText = likesButton.querySelector('.ytSpecButtonShapeNextButtonTextContent');
+			let rawLikes = likesButton.getAttribute('aria-label')?.match(/(?=\d).*(?<=\d)/g)
 				? likesButton.getAttribute('aria-label').match(/(?=\d).*(?<=\d)/g)[0]
 				: '';
 
@@ -270,12 +239,8 @@ function recalculateVideoSize() {
 		}
 
 		function checkIfProperlyRecalculated(width, height) {
-			let videoPlayerElement = document.querySelector(
-				'ytd-watch-flexy .html5-video-container'
-			);
-			let bottomBarElement = document.querySelector(
-				'#movie_player:not(.ytp-delhi-modern) .ytp-chrome-bottom'
-			);
+			let videoPlayerElement = document.querySelector('ytd-watch-flexy .html5-video-container');
+			let bottomBarElement = document.querySelector('#movie_player:not(.ytp-delhi-modern) .ytp-chrome-bottom');
 			if (
 				videoPlayerElement != null &&
 				bottomBarElement != null &&
@@ -296,16 +261,12 @@ function recalculateVideoSize() {
 			let progressBar = document.querySelector(
 				'ytd-watch-flexy #movie_player:not(.ytp-delhi-modern) .ytp-chrome-bottom'
 			);
-			let leftEdgeDistancePlayer = document
-				.querySelector('#player-container-outer')
-				.getBoundingClientRect().x;
+			let leftEdgeDistancePlayer = document.querySelector('#player-container-outer').getBoundingClientRect().x;
 			let leftEdgeDistanceInfo = document
 				.querySelector('#page-manager.ytd-app #primary-inner #info')
 				.getBoundingClientRect().x;
 			let videoElement = document.querySelector('video');
-			let widthCtrlElement = document.querySelector(
-				'#columns > #primary > #primary-inner #info'
-			);
+			let widthCtrlElement = document.querySelector('#columns > #primary > #primary-inner #info');
 
 			if (widthCtrlElement.offsetWidth < playerSize.width - 1) {
 				//condition for starting page in small window
@@ -361,9 +322,7 @@ function startObservingScrolling(mode) {
 	const moreButtonSeletor = '#description tp-yt-paper-button#expand';
 
 	function disableInfiniteComments() {
-		let comments = document.querySelectorAll(
-			'#contents > ytd-comment-thread-renderer'
-		);
+		let comments = document.querySelectorAll('#contents > ytd-comment-thread-renderer');
 		commentsContElement = document.querySelector(
 			'ytd-comments#comments ytd-item-section-renderer > #contents > ytd-comment-thread-renderer + ytd-continuation-item-renderer'
 		);
@@ -395,17 +354,14 @@ function startObservingScrolling(mode) {
 				? 'SHOW MORE'
 				: document.querySelector(moreButtonSeletor).textContent;
 		showMoreComments.id = 'show-more-comments';
-		showMoreComments.style =
-			'text-align:center; margin-bottom: 16px; margin-right: 15px;';
+		showMoreComments.style = 'text-align:center; margin-bottom: 16px; margin-right: 15px;';
 		showMoreComments.innerHTML =
 			'<input type="button" style="font-family: Roboto, Arial, sans-serif; padding-top: 9px; width: 100%; border-top: 1px solid #e2e2e2; border-bottom: none; border-left: none; border-right: none; background:none; font-size: 1.1rem; outline: none; cursor:pointer; text-transform: uppercase; font-weight: 500; color: var(--redux-spec-text-secondary); letter-spacing: 0.007px; padding-bottom: 8px;"></input>';
 		showMoreComments.querySelector('input').value = showMoreText;
 		contentsElement.append(showMoreComments);
 
 		document.querySelector('#show-more-comments').onclick = function () {
-			let comments = document.querySelector(
-				'ytd-comments#comments ytd-item-section-renderer > #contents'
-			);
+			let comments = document.querySelector('ytd-comments#comments ytd-item-section-renderer > #contents');
 			comments.append(continueElement);
 			window.scrollBy({ top: 50, left: 0, behavior: 'smooth' });
 			this.remove();
@@ -422,8 +378,7 @@ function startObservingScrolling(mode) {
 				? 'SHOW MORE'
 				: document.querySelector(moreButtonSeletor).textContent;
 		showMoreRelated.id = 'show-more-related';
-		showMoreRelated.style =
-			'text-align:center; margin-top: 4px; margin-right: 15px';
+		showMoreRelated.style = 'text-align:center; margin-top: 4px; margin-right: 15px';
 		showMoreRelated.innerHTML =
 			'<input type="button" style="font-family: Roboto, Arial, sans-serif; padding-top: 9px; width: 100%; border-top: 1px solid #e2e2e2; border-bottom: none; border-left: none; border-right: none; background:none; font-size: 1.1rem; outline: none; cursor:pointer; text-transform: uppercase; font-weight: 500; color: var(--redux-spec-text-secondary); letter-spacing: 0.007px;"></input>';
 		showMoreRelated.querySelector('input').value = showMoreText;
@@ -449,17 +404,13 @@ function startObservingScrolling(mode) {
 				'#secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer > #items > ytd-item-section-renderer > #contents'
 			);
 			related = relatedElement.querySelectorAll('yt-lockup-view-model');
-			relatedContinuation = relatedElement.querySelector(
-				'ytd-continuation-item-renderer'
-			);
+			relatedContinuation = relatedElement.querySelector('ytd-continuation-item-renderer');
 		} else {
 			relatedElement = document.querySelector(
 				'#secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer > #items'
 			);
 			related = relatedElement.querySelectorAll('yt-lockup-view-model');
-			relatedContinuation = relatedElement.querySelector(
-				'ytd-continuation-item-renderer'
-			);
+			relatedContinuation = relatedElement.querySelector('ytd-continuation-item-renderer');
 		}
 	}
 
@@ -477,9 +428,7 @@ function startObservingScrolling(mode) {
 		observerComments = new MutationObserver(disableInfiniteComments);
 		observerComments.observe(contentsElement, observerConfig);
 
-		const sortButtons = document.querySelectorAll(
-			'div[slot="dropdown-content"] > #menu > a'
-		);
+		const sortButtons = document.querySelectorAll('div[slot="dropdown-content"] > #menu > a');
 		sortButtons.forEach((element) => {
 			element.onclick = resetCommentsObserver;
 		});
@@ -499,9 +448,7 @@ function startObservingScrolling(mode) {
 	}
 
 	function resetCommentsObserver() {
-		const comments = document.querySelectorAll(
-			'#contents > ytd-comment-thread-renderer'
-		);
+		const comments = document.querySelectorAll('#contents > ytd-comment-thread-renderer');
 		comments.forEach((element) => {
 			element.remove();
 		});
@@ -524,16 +471,12 @@ function rearrangeInfo() {
 	reduxSubDiv.id = 'reduxSubDiv';
 	const subButton = videoInfo.querySelector('#subscribe-button');
 	const subCount = videoInfo.querySelector('#owner-sub-count');
-	const viewsAndDate = videoInfo.querySelector(
-		'#description tp-yt-paper-tooltip:not([disable-upgrade]) > #tooltip'
-	);
+	const viewsAndDate = videoInfo.querySelector('#description tp-yt-paper-tooltip:not([disable-upgrade]) > #tooltip');
 	const views = viewsAndDate.innerText.split('•')[0];
 	const date = viewsAndDate.innerText.split('•')[1];
 	const description = videoInfo.querySelector('#description');
 	const miscButton = videoInfo.querySelector('#above-the-fold #button-shape');
-	const miscButtonTargetContainer = videoInfo.querySelector(
-		'#above-the-fold #top-level-buttons-computed'
-	);
+	const miscButtonTargetContainer = videoInfo.querySelector('#above-the-fold #top-level-buttons-computed');
 
 	uploadInfo.append(reduxSubDiv);
 	reduxSubDiv.append(subButton);
@@ -588,13 +531,10 @@ function rearrangeInfo() {
 function addMissingVideoPageElements() {
 	//move to description observer instead of interval
 	const loop = setInterval(() => {
-		const viewsAndDate = document.querySelector(
-			'#description tp-yt-paper-tooltip:not([disable-upgrade]) > #tooltip'
-		);
+		const viewsAndDate = document.querySelector('#description tp-yt-paper-tooltip:not([disable-upgrade]) > #tooltip');
 		const views = viewsAndDate.innerText.split('•')[0];
 		const date = viewsAndDate.innerText.split('•')[1];
-		const reduxViewsLikesContainer =
-			document.querySelector('#redux-video-stats');
+		const reduxViewsLikesContainer = document.querySelector('#redux-video-stats');
 		const reduxViewsCount = document.querySelector('#redux-views-count');
 		reduxViewsCount.setAttribute('redux-url-check', window.location.search);
 		reduxViewsCount.innerText = views.trim();
@@ -648,13 +588,10 @@ function splitTrending() {
 			elems[i].style.float = 'left';
 		}
 		elems[i].style.width = '50%';
-		let description = elems[i].querySelector(
-			'yt-formatted-string#description-text'
-		);
+		let description = elems[i].querySelector('yt-formatted-string#description-text');
 		description.style.fontSize = '1.2rem';
 		description.style.paddingTop = '4px';
-		description.style.maxHeight =
-			'calc(2 * var(--yt-thumbnail-attribution-line-height, 3.5rem))';
+		description.style.maxHeight = 'calc(2 * var(--yt-thumbnail-attribution-line-height, 3.5rem))';
 	}
 }
 
@@ -680,16 +617,13 @@ function preventScrolling() {
 		setTimeout(() => {
 			//timeout accomodates for fullscreen transition animation
 			if (isFullscreen()) {
-				document.querySelector(
-					'.ytp-right-controls > button.ytp-fullerscreen-edu-button.ytp-button'
-				).style.display = 'none';
-				document.querySelector('.ytp-chapter-container').style.pointerEvents =
+				document.querySelector('.ytp-right-controls > button.ytp-fullerscreen-edu-button.ytp-button').style.display =
 					'none';
+				document.querySelector('.ytp-chapter-container').style.pointerEvents = 'none';
 				document.addEventListener('wheel', scrollingAction, { passive: false });
 				document.addEventListener('keydown', keysAction, { passive: false });
 			} else {
-				document.querySelector('.ytp-chapter-container').style.pointerEvents =
-					null;
+				document.querySelector('.ytp-chapter-container').style.pointerEvents = null;
 				document.removeEventListener('wheel', scrollingAction, {
 					passive: false,
 				});
@@ -732,16 +666,10 @@ function sortPlaylists() {
 		}
 
 		function reorderNewPlaylistItems() {
-			const alreadyReorderedItems = document.querySelectorAll(
-				'.redux-reordered-playlist-item'
-			);
+			const alreadyReorderedItems = document.querySelectorAll('.redux-reordered-playlist-item');
 			const playlistItems = document.querySelectorAll(playlistsSelector);
 
-			for (
-				let i = alreadyReorderedItems.length;
-				i < playlistItems.length;
-				i++
-			) {
+			for (let i = alreadyReorderedItems.length; i < playlistItems.length; i++) {
 				let parentEl = playlistItems[i].closest('ytd-rich-item-renderer');
 
 				setTimeout(() => {
@@ -756,9 +684,7 @@ function sortPlaylists() {
 				let observerConfig = {
 					childList: true,
 				};
-				let observerPlaylistItems = new MutationObserver(
-					reorderNewPlaylistItems
-				);
+				let observerPlaylistItems = new MutationObserver(reorderNewPlaylistItems);
 				observerPlaylistItems.observe(itemsContainer, observerConfig);
 			}, baseTimeout * 2);
 		}
@@ -770,8 +696,7 @@ function trimStrings() {
 
 	let checkForChannelChange = setInterval(() => {
 		let subString =
-			document.querySelector('#reduxSubDiv > #owner-sub-count') ||
-			document.querySelector('#info #owner-sub-count');
+			document.querySelector('#reduxSubDiv > #owner-sub-count') || document.querySelector('#info #owner-sub-count');
 		let channelElement = document.querySelector('#upload-info a[href]');
 		if (subString.getAttribute('redux-sub-check') !== channelElement.href) {
 			trimSubs();
@@ -787,8 +712,7 @@ function trimStrings() {
 
 	function trimSubs() {
 		let subString =
-			document.querySelector('#reduxSubDiv > #owner-sub-count') ||
-			document.querySelector('#info #owner-sub-count');
+			document.querySelector('#reduxSubDiv > #owner-sub-count') || document.querySelector('#info #owner-sub-count');
 		let channelElement = document.querySelector('#upload-info a[href]');
 		subString.setAttribute('redux-sub-check', channelElement.href);
 
@@ -819,27 +743,18 @@ function trimViews() {
 	if (reduxViewsTrimmed) return;
 	views.style.display = 'none';
 	let container =
-		document.querySelector('#redux-video-stats') ||
-		document.querySelector('#count ytd-video-view-count-renderer');
+		document.querySelector('#redux-video-stats') || document.querySelector('#count ytd-video-view-count-renderer');
 	reduxViewsTrimmed = document.createElement('span');
 	reduxViewsTrimmed.id = 'redux-views-count-trimmed';
-	reduxViewsTrimmed.classList.add(
-		'view-count',
-		'style-scope',
-		'ytd-video-view-count-renderer'
-	);
+	reduxViewsTrimmed.classList.add('view-count', 'style-scope', 'ytd-video-view-count-renderer');
 	container.prepend(reduxViewsTrimmed);
 
 	const modifyViews = () => {
 		let views =
 			document.querySelector('#redux-views-count') ||
 			document.querySelector('span.view-count:not(#redux-views-count-trimmed)');
-		let reduxViewsTrimmed = document.querySelector(
-			'#redux-views-count-trimmed'
-		);
-		reduxViewsTrimmed.textContent = views.textContent
-			.replace(/[^,.\d\s]/g, '')
-			.trim();
+		let reduxViewsTrimmed = document.querySelector('#redux-views-count-trimmed');
+		reduxViewsTrimmed.textContent = views.textContent.replace(/[^,.\d\s]/g, '').trim();
 	};
 
 	modifyViews();
@@ -885,26 +800,19 @@ function addOldAutoplay() {
 	if (
 		window.location.href.includes('&list') ||
 		reduxAutoplay ||
-		!document.querySelector(
-			'[data-tooltip-target-id="ytp-autonav-toggle-button"]'
-		)
+		!document.querySelector('[data-tooltip-target-id="ytp-autonav-toggle-button"]')
 	)
 		return;
 
 	const relatedContainer =
-		document.querySelector(
-			'#secondary-inner.ytd-watch-flexy #related #items ytd-item-section-renderer #contents'
-		) ||
+		document.querySelector('#secondary-inner.ytd-watch-flexy #related #items ytd-item-section-renderer #contents') ||
 		document.querySelector('#secondary-inner.ytd-watch-flexy #related #items');
 	const relatedContainerParent = relatedContainer.parentElement;
-	const originalAutoplay = document.querySelector(
-		'[data-tooltip-target-id="ytp-autonav-toggle-button"]'
-	);
+	const originalAutoplay = document.querySelector('[data-tooltip-target-id="ytp-autonav-toggle-button"]');
 	const upNext = document.querySelector('.ytp-autonav-endscreen-upnext-header');
 	const autoplayElement = document.createElement('div');
 	autoplayElement.id = 'redux-autoplay';
-	autoplayElement.style =
-		'display: flex; justify-content: space-between; padding-right: 24px; padding-bottom: 2px;';
+	autoplayElement.style = 'display: flex; justify-content: space-between; padding-right: 24px; padding-bottom: 2px;';
 	autoplayElement.innerHTML = `
 	<div class="redux-auto-left">
 		<span id="redux-autoplay-upnext"></span>
@@ -924,34 +832,24 @@ function addOldAutoplay() {
 
 	// disabled due to YT no longer exposing next autoplayed item in the related column
 	// if (upNext) autoplayElement.querySelector('#redux-autoplay-upnext').innerText = upNext.innerText;
-	autoplayElement.querySelector('#redux-autoplay-label').innerText =
-		originalAutoplay.getAttribute('aria-label');
+	autoplayElement.querySelector('#redux-autoplay-label').innerText = originalAutoplay.getAttribute('aria-label');
 
-	if (
-		originalAutoplay
-			.querySelector('div[aria-checked]')
-			.getAttribute('aria-checked') === 'true'
-	) {
+	if (originalAutoplay.querySelector('div[aria-checked]').getAttribute('aria-checked') === 'true') {
 		autoplayElement.querySelector('#redux-autoplay-checkbox').checked = true;
 	}
 
 	relatedContainerParent.insertBefore(autoplayElement, relatedContainer);
 
-	autoplayElement
-		.querySelector('span.redux-autoplay-checkbox-toggle')
-		.addEventListener('click', () => {
-			originalAutoplay.click();
-			setTimeout(() => {
-				document.querySelector('#redux-autoplay-label').innerText =
-					originalAutoplay.getAttribute('aria-label');
-			}, 50);
-		});
+	autoplayElement.querySelector('span.redux-autoplay-checkbox-toggle').addEventListener('click', () => {
+		originalAutoplay.click();
+		setTimeout(() => {
+			document.querySelector('#redux-autoplay-label').innerText = originalAutoplay.getAttribute('aria-label');
+		}, 50);
+	});
 }
 
 function removeMiniplayer() {
-	document
-		.querySelector('.ytp-miniplayer-ui .ytp-miniplayer-close-button')
-		.click();
+	document.querySelector('.ytp-miniplayer-ui .ytp-miniplayer-close-button').click();
 }
 
 function expandSidebarSections() {
@@ -993,9 +891,7 @@ function updateDislikes() {
 	if (reduxSettings.showRawValues) {
 		let checkIfChanged = setInterval(() => {
 			let dislikesSource =
-				document.querySelector(
-					'#top-level-buttons-computed .ryd-tooltip:last-of-type #tooltip'
-				) ||
+				document.querySelector('#top-level-buttons-computed .ryd-tooltip:last-of-type #tooltip') ||
 				document.querySelector(
 					'ytd-video-primary-info-renderer #top-level-buttons-computed #segmented-dislike-button span'
 				);
@@ -1044,9 +940,7 @@ function updateDislikes() {
 				.replace(/[,.\s]/g, '')
 				.match(/\d+/)[0]
 		);
-		let dislikesSource = document.querySelector(
-			'.ryd-tooltip:last-of-type #tooltip'
-		);
+		let dislikesSource = document.querySelector('.ryd-tooltip:last-of-type #tooltip');
 		let dislikesCount = '';
 
 		if (dislikesSource) {
@@ -1061,20 +955,14 @@ function updateDislikes() {
 }
 
 function updateLikesBar(likesCount, dislikesCount) {
-	let likeBar = document.querySelector(
-		'#above-the-fold #like-bar.ytd-sentiment-bar-renderer'
-	);
+	let likeBar = document.querySelector('#above-the-fold #like-bar.ytd-sentiment-bar-renderer');
 	let likes = parseInt(likesCount);
-	let dislikes = parseInt(
-		parseFloat(dislikesCount.toString().replace(/\s+/g, '')).toFixed(0)
-	);
+	let dislikes = parseInt(parseFloat(dislikesCount.toString().replace(/\s+/g, '')).toFixed(0));
 	likeBar.style.width = (likes / (likes + dislikes)) * 100 + '%';
 }
 
 function hideShortsInSearch() {
-	const searchContents = document.querySelector(
-		'#contents.ytd-section-list-renderer'
-	);
+	const searchContents = document.querySelector('#contents.ytd-section-list-renderer');
 	const observer = new MutationObserver(hideRows);
 	const observerOptions = {
 		childList: true,
@@ -1102,24 +990,15 @@ function adjustAmbient() {
 	if (cinematicsObserver) return;
 	let cinematics = document.querySelector('#cinematics');
 	const initialProperty =
-		document
-			.querySelector('html')
-			.style.getPropertyValue('--redux-spec-general-background-a') || '#181818';
+		document.querySelector('html').style.getPropertyValue('--redux-spec-general-background-a') || '#181818';
 
 	cinematicsObserver = new MutationObserver(() => {
 		cinematics = document.querySelector('#cinematics');
 
 		if (cinematics.hasChildNodes()) {
-			document
-				.querySelector('html[dark]')
-				.style.setProperty('--redux-spec-general-background-a', 'transparent');
+			document.querySelector('html[dark]').style.setProperty('--redux-spec-general-background-a', 'transparent');
 		} else {
-			document
-				.querySelector('html[dark]')
-				.style.setProperty(
-					'--redux-spec-general-background-a',
-					initialProperty
-				);
+			document.querySelector('html[dark]').style.setProperty('--redux-spec-general-background-a', initialProperty);
 		}
 	});
 	cinematicsObserver.observe(cinematics, { childList: true });
@@ -1131,10 +1010,7 @@ function main() {
 			confirmInterval = setInterval(confirmIt, 500);
 			setInterval(() => {
 				let keyboardEvent = document.createEvent('KeyboardEvent');
-				let initMethod =
-					typeof keyboardEvent.initKeyboardEvent !== 'undefined'
-						? 'initKeyboardEvent'
-						: 'initKeyEvent';
+				let initMethod = typeof keyboardEvent.initKeyboardEvent !== 'undefined' ? 'initKeyboardEvent' : 'initKeyEvent';
 
 				keyboardEvent[initMethod](
 					'keydown', // event type: keydown, keyup, keypress
@@ -1153,37 +1029,19 @@ function main() {
 		}
 	}
 
-	if (
-		reduxSettings.rearrangeInfo2 &&
-		pageLocation === PAGE_LOCATION.Video &&
-		!flags.isRearranged
-	) {
-		waitForElement(
-			'#above-the-fold #top-level-buttons-computed > *',
-			10,
-			rearrangeInfo
-		);
+	if (reduxSettings.rearrangeInfo2 && pageLocation === PAGE_LOCATION.Video && !flags.isRearranged) {
+		waitForElement('#above-the-fold #top-level-buttons-computed > *', 10, rearrangeInfo);
 	}
 	if (reduxSettings.smallPlayer && pageLocation === PAGE_LOCATION.Video) {
 		waitForElement('ytd-watch-flexy #movie_player', 10, recalculateVideoSize);
 		waitForElement('#redux-recalc', 10, alignItems);
 	}
-	if (
-		reduxSettings.disableInfiniteScrolling &&
-		pageLocation === PAGE_LOCATION.Video
-	) {
-		waitForElement(
-			'#contents > ytd-comment-thread-renderer, #contents > ytd-message-renderer',
-			10,
-			() => {
-				startObservingScrolling(INFINITE_SCROLLING_MODE.Comments);
-			}
-		); // additional element in selector for videos with disabled comments
+	if (reduxSettings.disableInfiniteScrolling && pageLocation === PAGE_LOCATION.Video) {
+		waitForElement('#contents > ytd-comment-thread-renderer, #contents > ytd-message-renderer', 10, () => {
+			startObservingScrolling(INFINITE_SCROLLING_MODE.Comments);
+		}); // additional element in selector for videos with disabled comments
 	}
-	if (
-		reduxSettings.disableInfiniteScrolling &&
-		pageLocation === PAGE_LOCATION.Video
-	) {
+	if (reduxSettings.disableInfiniteScrolling && pageLocation === PAGE_LOCATION.Video) {
 		waitForElement(
 			'#secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer > #items ytd-continuation-item-renderer',
 			10,
@@ -1199,27 +1057,17 @@ function main() {
 			changeLikesCounter
 		);
 	}
-	if (
-		reduxSettings.compatibleDislikesRe &&
-		pageLocation === PAGE_LOCATION.Video
-	) {
+	if (reduxSettings.compatibleDislikesRe && pageLocation === PAGE_LOCATION.Video) {
 		waitForElement('.ryd-tooltip #tooltip', 10, updateDislikes, 20 * 1000);
 	}
-	if (
-		pageLocation === PAGE_LOCATION.Trending ||
-		pageLocation === PAGE_LOCATION.Explore
-	) {
+	if (pageLocation === PAGE_LOCATION.Trending || pageLocation === PAGE_LOCATION.Explore) {
 		waitForElement(
 			'#page-manager ytd-browse #primary > ytd-section-list-renderer > #continuations',
 			10,
 			splitTrendingLoop
 		);
 	}
-	if (
-		reduxSettings.trueFullscreen &&
-		pageLocation === PAGE_LOCATION.Video &&
-		!flags.trueFullscreenListenersAdded
-	) {
+	if (reduxSettings.trueFullscreen && pageLocation === PAGE_LOCATION.Video && !flags.trueFullscreenListenersAdded) {
 		preventScrolling();
 	}
 	if (reduxSettings.playlistsFirst && pageLocation === PAGE_LOCATION.Home) {
@@ -1246,44 +1094,21 @@ function main() {
 		);
 	}
 	if (reduxSettings.moveAutoplay && pageLocation === PAGE_LOCATION.Video) {
-		waitForElement(
-			'#secondary-inner #related #contents > yt-lockup-view-model',
-			10,
-			moveAutoplay
-		);
+		waitForElement('#secondary-inner #related #contents > yt-lockup-view-model', 10, moveAutoplay);
 	}
 	if (reduxSettings.disableMiniplayer) {
-		waitForElement(
-			'.ytp-miniplayer-ui .ytp-miniplayer-close-button',
-			10,
-			removeMiniplayer
-		);
+		waitForElement('.ytp-miniplayer-ui .ytp-miniplayer-close-button', 10, removeMiniplayer);
 	}
 	if (reduxSettings.autoExpandSidebarSections) {
-		waitForElement(
-			'#section-items > ytd-guide-collapsible-entry-renderer #expander-item',
-			10,
-			expandSidebarSections
-		);
+		waitForElement('#section-items > ytd-guide-collapsible-entry-renderer #expander-item', 10, expandSidebarSections);
 	}
-	if (
-		reduxSettings.hideShorts &&
-		pageLocation === PAGE_LOCATION.SearchResults
-	) {
-		waitForElement(
-			'#contents.ytd-section-list-renderer',
-			10,
-			hideShortsInSearch
-		);
+	if (reduxSettings.hideShorts && pageLocation === PAGE_LOCATION.SearchResults) {
+		waitForElement('#contents.ytd-section-list-renderer', 10, hideShortsInSearch);
 	}
 	if (reduxSettings.redirectShorts && pageLocation === PAGE_LOCATION.Shorts) {
 		redirectShorts();
 	}
-	if (
-		!reduxSettings.ignoreAmbientAdjustment &&
-		getTheme() === THEME.Dark &&
-		pageLocation === PAGE_LOCATION.Video
-	) {
+	if (!reduxSettings.ignoreAmbientAdjustment && getTheme() === THEME.Dark && pageLocation === PAGE_LOCATION.Video) {
 		waitForElement('#cinematics', 10, adjustAmbient);
 	}
 }
@@ -1301,10 +1126,7 @@ function main() {
 	YTReduxURLSearch = location.search;
 
 	setInterval(function () {
-		if (
-			location.pathname != YTReduxURLPath ||
-			location.search != YTReduxURLSearch
-		) {
+		if (location.pathname != YTReduxURLPath || location.search != YTReduxURLSearch) {
 			setPageLocation();
 			YTReduxURLPath = location.pathname;
 			YTReduxURLSearch = location.search;
@@ -1317,9 +1139,7 @@ function main() {
 				if (observerRelated != undefined) {
 					observerRelated.disconnect();
 				}
-				let comments = document.querySelectorAll(
-					'#contents > ytd-comment-thread-renderer'
-				);
+				let comments = document.querySelectorAll('#contents > ytd-comment-thread-renderer');
 				comments.forEach((element) => {
 					//remove comments because YT sometimes keeps old ones after url change which messes with comments observer checking their length; also applied when sorting
 					element.remove();
@@ -1331,9 +1151,7 @@ function main() {
 			if (
 				!!document.querySelector('#redux-video-stats') &&
 				pageLocation === PAGE_LOCATION.Video &&
-				document
-					.querySelector('#redux-video-stats')
-					.getAttribute('redux-url-check') != window.location.search
+				document.querySelector('#redux-video-stats').getAttribute('redux-url-check') != window.location.search
 			) {
 				addMissingVideoPageElements();
 			}

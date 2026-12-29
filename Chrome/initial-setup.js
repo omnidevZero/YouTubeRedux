@@ -108,10 +108,7 @@ function initiate() {
 				}
 			}
 			reduxSettings = result.reduxSettings; //reassign in case missing settings were added
-			playerSize.width =
-				reduxSettings.smallPlayerWidth == undefined
-					? 853
-					: reduxSettings.smallPlayerWidth;
+			playerSize.width = reduxSettings.smallPlayerWidth == undefined ? 853 : reduxSettings.smallPlayerWidth;
 			playerSize.height = Math.ceil(playerSize.width / aspectRatio);
 		}
 
@@ -2800,18 +2797,11 @@ function addCustomStyles() {
 		let mergedOptions = '';
 		for (let i = 0; i < Object.keys(allStyles).length; i++) {
 			const currentKey = Object.keys(allStyles)[i];
-			if (
-				currentKey === 'classicLogoChoice' &&
-				reduxSettings[currentKey] == '2017'
-			)
-				continue;
+			if (currentKey === 'classicLogoChoice' && reduxSettings[currentKey] == '2017') continue;
 			if (reduxSettings[currentKey]) {
 				mergedOptions += Object.values(allStyles)[i];
 			}
-			if (
-				currentKey === 'classicLogoChoice' &&
-				reduxSettings[currentKey] == '2005alt'
-			) {
+			if (currentKey === 'classicLogoChoice' && reduxSettings[currentKey] == '2005alt') {
 				mergedOptions += `ytd-masthead #logo-icon-container, 
 				#contentContainer #logo-icon-container, 
 				ytd-topbar-logo-renderer > #logo,
@@ -2821,10 +2811,7 @@ function addCustomStyles() {
 				}`;
 			}
 		}
-		if (
-			reduxSettings.classicLikesStyle &&
-			reduxSettings.classicLikesIconColors
-		) {
+		if (reduxSettings.classicLikesStyle && reduxSettings.classicLikesIconColors) {
 			mergedOptions += allStyles.classicLikesIconColorsExtra;
 		}
 		return mergedOptions;
@@ -2863,16 +2850,12 @@ function addCustomStyles() {
 
 		let iconExtension = 'png';
 		if (iconNumber == '1') iconExtension = 'ico';
-		const iconUrl = browser.runtime.getURL(
-			`/images/favicon${iconNumber}.${iconExtension}`
-		);
+		const iconUrl = browser.runtime.getURL(`/images/favicon${iconNumber}.${iconExtension}`);
 		const linkElement = document.createElement('link');
 		linkElement.rel = 'icon';
 		linkElement.href = iconUrl;
 		document.head.prepend(linkElement);
 		document.querySelector('link[rel="shortcut icon"]').href = iconUrl;
-		document
-			.querySelectorAll('link[rel="icon"]')
-			.forEach((element) => (element.href = iconUrl));
+		document.querySelectorAll('link[rel="icon"]').forEach((element) => (element.href = iconUrl));
 	}
 }

@@ -2,41 +2,29 @@ function handleConfig() {
 	const configData = new URLSearchParams(window.location.search).get('data');
 
 	if (configData) {
-		document.querySelector('#export-button-clipboard textarea').value =
-			atob(configData);
+		document.querySelector('#export-button-clipboard textarea').value = atob(configData);
 	}
 
 	//export to file
 	const exportToFile = document.querySelector('#export-button-file');
 	exportToFile.addEventListener('click', () => {
-		chrome.permissions.request(
-			{ permissions: ['downloads'] },
-			function (granted) {
-				if (granted) {
-					chrome.downloads.download({
-						url: URL.createObjectURL(
-							new Blob([atob(configData)], { type: 'application/json' })
-						),
-						filename: `YouTube_Redux_config_${new Date().toISOString().replaceAll(':', '-')}.json`,
-						saveAs: true,
-					});
-				} else {
-					showAlert(
-						"Permission denied. File couldn't be saved. Use 'export to clipboard' and store the config manually"
-					);
-				}
+		chrome.permissions.request({ permissions: ['downloads'] }, function (granted) {
+			if (granted) {
+				chrome.downloads.download({
+					url: URL.createObjectURL(new Blob([atob(configData)], { type: 'application/json' })),
+					filename: `YouTube_Redux_config_${new Date().toISOString().replaceAll(':', '-')}.json`,
+					saveAs: true,
+				});
+			} else {
+				showAlert("Permission denied. File couldn't be saved. Use 'export to clipboard' and store the config manually");
 			}
-		);
+		});
 	});
 
 	//export to clipboard
-	const exportToClipboard = document.querySelector(
-		'#export-button-clipboard .copy-paste-btn'
-	);
+	const exportToClipboard = document.querySelector('#export-button-clipboard .copy-paste-btn');
 	exportToClipboard.addEventListener('click', function () {
-		const copyData = document.querySelector(
-			'#export-button-clipboard textarea'
-		).value;
+		const copyData = document.querySelector('#export-button-clipboard textarea').value;
 		navigator.clipboard.writeText(copyData);
 		showAlert('Copied config to clipboard');
 	});
@@ -50,20 +38,15 @@ function handleConfig() {
 			const fileContent = await file.text();
 
 			chrome.storage.sync.set({ reduxSettings: JSON.parse(fileContent) });
-			document.querySelector('#export-button-clipboard textarea').value =
-				fileContent;
+			document.querySelector('#export-button-clipboard textarea').value = fileContent;
 			showAlert('Config successfully imported from file');
 		});
 	});
 
 	//import from clipboard
-	const importFromClipboard = document.querySelector(
-		'#import-button-clipboard .copy-paste-btn'
-	);
+	const importFromClipboard = document.querySelector('#import-button-clipboard .copy-paste-btn');
 	importFromClipboard.addEventListener('click', () => {
-		const pastedData = document.querySelector(
-			'#import-button-clipboard textarea'
-		).value;
+		const pastedData = document.querySelector('#import-button-clipboard textarea').value;
 
 		chrome.storage.sync.set({ reduxSettings: JSON.parse(pastedData) });
 		showAlert('Config successfully imported from clipboard');

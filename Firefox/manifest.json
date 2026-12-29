@@ -33,12 +33,7 @@
 		{
 			"matches": ["*://*.youtube.com/*"],
 			"exclude_matches": ["*://*.youtube.com/embed/*"],
-			"js": [
-				"helpers/logger.js",
-				"helpers/enums.js",
-				"helpers/states.js",
-				"initial-setup.js"
-			],
+			"js": ["helpers/logger.js", "helpers/enums.js", "helpers/states.js", "initial-setup.js"],
 			"run_at": "document_start"
 		},
 		{

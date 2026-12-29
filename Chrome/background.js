@@ -25,10 +25,7 @@ browser.runtime.onInstalled.addListener((reason) => {
 
 browser.runtime.onMessage.addListener((request) => {
 	browser.storage.sync.get(['updateReason'], function (result) {
-		if (
-			Object.keys(result).length > 0 &&
-			request.message === 'displayChangelog'
-		) {
+		if (Object.keys(result).length > 0 && request.message === 'displayChangelog') {
 			handleInstalled(result.updateReason.reason);
 		}
 	});

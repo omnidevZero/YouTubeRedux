@@ -25,19 +25,12 @@ async function localize(locale) {
 
 		const [before, after] = message.split('{link}');
 
-		element.replaceChildren(
-			document.createTextNode(before),
-			link,
-			document.createTextNode(after ?? '')
-		);
+		element.replaceChildren(document.createTextNode(before), link, document.createTextNode(after ?? ''));
 	});
 
 	// HTML aria lables
 	document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
-		element.setAttribute(
-			'aria-label',
-			messages[element.dataset.i18nAriaLabel].message
-		);
+		element.setAttribute('aria-label', messages[element.dataset.i18nAriaLabel].message);
 	});
 
 	// CSS items

@@ -7,12 +7,7 @@
 				min-width: 565px;
 				max-width: 581px;
 				font-family: 'Segoe UI', Tahoma, sans-serif;
-				background-image: linear-gradient(
-					135deg,
-					#e2e2e2 0%,
-					rgba(255, 255, 255, 1) 50%,
-					rgba(255, 255, 255, 1) 100%
-				);
+				background-image: linear-gradient(135deg, #e2e2e2 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%);
 				font-size: 12px;
 				overflow: hidden;
 				margin-top: 0;
@@ -439,10 +434,7 @@
 	</head>
 	<body>
 		<div class="browser-warning">
-			<div
-				class="browser-warning-text"
-				data-i18n-content="outdatedBrowser"
-			></div>
+			<div class="browser-warning-text" data-i18n-content="outdatedBrowser"></div>
 		</div>
 		<div class="top-buttons">
 			<button id="github-button" data-i18n-title="github">
@@ -458,10 +450,7 @@
 		<div id="header"><span>YouTube Redux</span></div>
 		<fieldset style="position: relative; border: none">
 			<legend>Settings</legend>
-			<div
-				style="text-align: center; display: none; z-index: 99"
-				class="outer-warning"
-			>
+			<div style="text-align: center; display: none; z-index: 99" class="outer-warning">
 				<div class="warning">
 					<span style="color: red"></span>
 					<span style="color: black" data-i18n="visitYoutube"></span>
@@ -470,10 +459,7 @@
 			<div id="pages-wrapper" style="overflow-x: clip">
 				<div id="all-pages" active-page="1">
 					<div id="page-1" class="page">
-						<div
-							style="flex: 0 0 50%; overflow-y: auto; max-height: 280px"
-							class="scrollable"
-						>
+						<div style="flex: 0 0 50%; overflow-y: auto; max-height: 280px" class="scrollable">
 							<redux data-i18n="general"></redux>
 							<div>
 								<span data-i18n="language"></span>
@@ -486,22 +472,10 @@
 							<label>
 								<span data-i18n="numVids"></span>
 								<div class="tooltip">
-									<span class="tooltip-text-small" data-i18n="numVidsAffects">
-									</span>
+									<span class="tooltip-text-small" data-i18n="numVidsAffects"> </span>
 								</div>
-								<input
-									type="range"
-									min="1"
-									max="10"
-									name="gridItems"
-									class="settings"
-								/>
-								<input
-									class="mini settings slider-control"
-									type="number"
-									min="1"
-									max="10"
-								/>
+								<input type="range" min="1" max="10" name="gridItems" class="settings" />
+								<input class="mini settings slider-control" type="number" min="1" max="10" />
 							</label>
 							<label>
 								<input type="checkbox" name="extraLayout" class="settings" />
@@ -509,54 +483,28 @@
 								<div class="tooltip">
 									<span class="tooltip-text-small">
 										<span data-i18n="classicStyles"></span><br />
-										<span
-											style="color: yellow"
-											data-i18n="incompatibility"
-										></span>
+										<span style="color: yellow" data-i18n="incompatibility"></span>
 									</span>
 								</div>
 							</label>
 							<div class="subsettings-container">
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="extraComments"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="extraComments" class="settings" disabled />
 									<span data-i18n="commentsStyle"></span>
 								</label>
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="darkerRed"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="darkerRed" class="settings" disabled />
 									<span data-i18n="darkerRed"></span>
 								</label>
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="noHomeScalingRe"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="noHomeScalingRe" class="settings" disabled />
 									<span data-i18n="noScaling"></span>
 									<div class="tooltip">
-										<span
-											class="tooltip-text-small"
-											data-i18n="noScalingTooltip"
-										></span>
+										<span class="tooltip-text-small" data-i18n="noScalingTooltip"></span>
 									</div>
 								</label>
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="extraSidebarStyles"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="extraSidebarStyles" class="settings" disabled />
 									<span data-i18n="sidebar"></span>
 								</label>
 							</div>
@@ -566,18 +514,10 @@
 							</label>
 							<div class="subsettings-container">
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="sortFoundPlaylists"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="sortFoundPlaylists" class="settings" disabled />
 									<span data-i18n="strictGrouping"></span>
 									<div class="tooltip">
-										<span
-											class="tooltip-text-small"
-											data-i18n="strictGroupingTooltip"
-										></span>
+										<span class="tooltip-text-small" data-i18n="strictGroupingTooltip"></span>
 									</div>
 								</label>
 							</div>
@@ -590,36 +530,22 @@
 										<option value="427"></option>
 										<option value="640"></option>
 										<option value="768"></option>
-										<option
-											value="853"
-											style="background-color: #dbe1f8"
-										></option>
+										<option value="853" style="background-color: #dbe1f8"></option>
 										<option value="938"></option>
 										<option value="1066"></option>
 										<option value="Custom" data-i18n="custom"></option>
 									</select>
 									<div class="tooltip" style="right: 1px">
-										<span
-											class="tooltip-text"
-											data-i18n="smallPlayerTooltip"
-										></span>
+										<span class="tooltip-text" data-i18n="smallPlayerTooltip"></span>
 									</div>
 								</label>
 							</label>
 							<div class="subsettings-container">
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="blackBars"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="blackBars" class="settings" disabled />
 									<span data-i18n="pillarboxing"></span>
 									<div class="tooltip">
-										<span
-											class="tooltip-text-small"
-											data-i18n="pillarboxingTooltip"
-										></span>
+										<span class="tooltip-text-small" data-i18n="pillarboxingTooltip"></span>
 									</div>
 								</label>
 							</div>
@@ -629,38 +555,23 @@
 								<div class="tooltip">
 									<span class="tooltip-text">
 										<span data-i18n="altLayoutTooltip1"></span> <br />
-										<span
-											style="color: yellow"
-											data-i18n="altLayoutTooltip2"
-										></span>
+										<span style="color: yellow" data-i18n="altLayoutTooltip2"></span>
 									</span>
 								</div>
 							</label>
 							<div hidden class="subsettings-container">
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="altVideoLayoutExtra"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="altVideoLayoutExtra" class="settings" disabled />
 									<span data-i18n="rearrangeLikes"></span>
 								</label>
 							</div>
 						</div>
 						<div style="flex: 0 0 50%">
 							<label>
-								<input
-									type="checkbox"
-									name="disableInfiniteScrolling"
-									class="settings"
-								/>
+								<input type="checkbox" name="disableInfiniteScrolling" class="settings" />
 								<span data-i18n="disableInfiniteScrolling"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="disableInfiniteScrollingTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="disableInfiniteScrollingTooltip"></span>
 								</div>
 							</label>
 							<label>
@@ -671,34 +582,19 @@
 								<input type="checkbox" name="showRawValues" class="settings" />
 								<span data-i18n="showRawValues"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="showRawValuesTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="showRawValuesTooltip"></span>
 								</div>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="classicLikesColors"
-									class="settings"
-								/>
+								<input type="checkbox" name="classicLikesColors" class="settings" />
 								<span data-i18n="classicLikesColors"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="classicLikesIconColors"
-									class="settings"
-								/>
+								<input type="checkbox" name="classicLikesIconColors" class="settings" />
 								<span data-i18n="classicLikesIconColors"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="classicLikesStyle"
-									class="settings"
-								/>
+								<input type="checkbox" name="classicLikesStyle" class="settings" />
 								<span data-i18n="classicLikesStyle"></span>
 							</label>
 							<label>
@@ -706,27 +602,17 @@
 								<span data-i18n="darkPlaylist"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="immersiveFullscreen"
-									class="settings"
-								/>
+								<input type="checkbox" name="immersiveFullscreen" class="settings" />
 								<span data-i18n="immersiveFullscreen"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="immersiveFullscreenTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="immersiveFullscreenTooltip"></span>
 								</div>
 							</label>
 							<label hidden>
 								<input type="checkbox" name="trueFullscreen" class="settings" />
 								<span data-i18n="trueFullscreen"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="trueFullscreenTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="trueFullscreenTooltip"></span>
 								</div>
 							</label>
 							<label>
@@ -737,10 +623,7 @@
 								<input type="checkbox" name="trimSubs" class="settings" />
 								<span data-i18n="trimSubs"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="trimSubsTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="trimSubsTooltip"></span>
 								</div>
 							</label>
 							<label>
@@ -751,24 +634,14 @@
 								<input type="checkbox" name="altStrings" class="settings" />
 								<span data-i18n="altStrings"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="altStringsTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="altStringsTooltip"></span>
 								</div>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="noPlayerActionAnimations"
-									class="settings"
-								/>
+								<input type="checkbox" name="noPlayerActionAnimations" class="settings" />
 								<span data-i18n="noPlayerActionAnimations"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text-small"
-										data-i18n="noPlayerActionAnimationsTooltip"
-									></span>
+									<span class="tooltip-text-small" data-i18n="noPlayerActionAnimationsTooltip"></span>
 								</div>
 							</label>
 							<label>
@@ -776,33 +649,19 @@
 								<span data-i18n="moveAutoplay"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="disableMiniplayer"
-									class="settings"
-								/>
+								<input type="checkbox" name="disableMiniplayer" class="settings" />
 								<span data-i18n="disableMiniplayer"></span>
 							</label>
 						</div>
 					</div>
 					<div id="page-2" class="page">
-						<div
-							style="flex: 0 0 50%; overflow-y: auto; max-height: 290px"
-							class="scrollable"
-						>
+						<div style="flex: 0 0 50%; overflow-y: auto; max-height: 290px" class="scrollable">
 							<redux data-i18n="misc"></redux>
 							<label>
-								<input
-									type="checkbox"
-									name="compatibleDislikesRe"
-									class="settings"
-								/>
+								<input type="checkbox" name="compatibleDislikesRe" class="settings" />
 								<span data-i18n="compatibleDislikesRe"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text"
-										data-i18n="compatibleDislikesReTooltip"
-									></span>
+									<span class="tooltip-text" data-i18n="compatibleDislikesReTooltip"></span>
 								</div>
 							</label>
 							<label>
@@ -846,21 +705,12 @@
 							</label>
 							<div class="subsettings-container">
 								<label class="subsetting">
-									<input
-										type="checkbox"
-										name="altLoaderSmaller"
-										class="settings"
-										disabled
-									/>
+									<input type="checkbox" name="altLoaderSmaller" class="settings" disabled />
 									<span data-i18n="altLoaderSmaller"></span>
 								</label>
 							</div>
 							<label style="display: inline-block">
-								<input
-									type="checkbox"
-									name="customTitleFont"
-									class="settings"
-								/>
+								<input type="checkbox" name="customTitleFont" class="settings" />
 								<span data-i18n="customTitleFont"></span>
 								<label style="display: inline-block">
 									<select name="titleFontValue" class="settings">
@@ -876,47 +726,25 @@
 								</label>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="collapseSidebar"
-									class="settings"
-								/>
+								<input type="checkbox" name="collapseSidebar" class="settings" />
 								<span data-i18n="collapseSidebar"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="disableVideoPreview"
-									class="settings"
-								/>
+								<input type="checkbox" name="disableVideoPreview" class="settings" />
 								<span data-i18n="disableVideoPreview"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text"
-										data-i18n="disableVideoPreviewTooltip"
-									></span>
+									<span class="tooltip-text" data-i18n="disableVideoPreviewTooltip"></span>
 								</div>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="autoExpandSidebarSections"
-									class="settings"
-								/>
+								<input type="checkbox" name="autoExpandSidebarSections" class="settings" />
 								<span data-i18n="autoExpandSidebarSections"></span>
 							</label>
 							<label>
-								<input
-									type="checkbox"
-									name="ignoreAmbientAdjustment"
-									class="settings"
-								/>
+								<input type="checkbox" name="ignoreAmbientAdjustment" class="settings" />
 								<span data-i18n="ignoreAmbientAdjustment"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text"
-										data-i18n="ignoreAmbientAdjustmentTooltip"
-									></span>
+									<span class="tooltip-text" data-i18n="ignoreAmbientAdjustmentTooltip"></span>
 								</div>
 							</label>
 						</div>
@@ -925,26 +753,17 @@
 							<label>
 								<input type="checkbox" name="showChangelog" class="settings" />
 								<span data-i18n-link="showChangelog">
-									<a
-										href="./changelog.html"
-										target="_blank"
-										data-i18n="changelog"
-									></a>
+									<a href="./changelog.html" target="_blank" data-i18n="changelog"></a>
 								</span>
 							</label>
 							<label>
 								<input type="checkbox" name="rearrangeInfo2" class="settings" />
 								<span data-i18n="rearrangeInfo2"></span>
 								<div class="tooltip">
-									<span
-										class="tooltip-text"
-										data-i18n="rearrangeInfo2Tooltip"
-									></span>
+									<span class="tooltip-text" data-i18n="rearrangeInfo2Tooltip"></span>
 								</div>
 							</label>
-							<fieldset
-								style="padding-top: 0; padding-bottom: 0; position: relative"
-							>
+							<fieldset style="padding-top: 0; padding-bottom: 0; position: relative">
 								<legend data-i18n="logo"></legend>
 								<div class="logo-preview">
 									<img src="" style="height: 100%; width: 100%" />
@@ -1036,84 +855,38 @@
 							<fieldset style="padding-top: 0; padding-bottom: 0">
 								<legend data-i18n="favicon">Favicon</legend>
 								<div style="text-align: center">
-									<input
-										type="radio"
-										name="favicon"
-										class="settings"
-										value="1"
-										style="display: inline-block"
-									/>
-									<img
-										src="/images/favicon1.ico"
-										style="height: 16px; width: 16px"
-									/>
-									<input
-										type="radio"
-										name="favicon"
-										class="settings"
-										value="2"
-										style="display: inline-block"
-									/>
-									<img
-										src="/images/favicon2.png"
-										style="height: 16px; width: 16px"
-									/>
-									<input
-										type="radio"
-										name="favicon"
-										class="settings"
-										value="3"
-										style="display: inline-block"
-									/>
-									<img
-										src="/images/favicon3.ico"
-										style="height: 16px; width: 16px"
-									/>
+									<input type="radio" name="favicon" class="settings" value="1" style="display: inline-block" />
+									<img src="/images/favicon1.ico" style="height: 16px; width: 16px" />
+									<input type="radio" name="favicon" class="settings" value="2" style="display: inline-block" />
+									<img src="/images/favicon2.png" style="height: 16px; width: 16px" />
+									<input type="radio" name="favicon" class="settings" value="3" style="display: inline-block" />
+									<img src="/images/favicon3.ico" style="height: 16px; width: 16px" />
 								</div>
 							</fieldset>
 							<fieldset style="padding-top: 0; padding-bottom: 0">
 								<legend>
 									<span data-i18n="videoFilter"></span>
 									<div class="tooltip" style="right: 1px">
-										<span
-											class="tooltip-text-small"
-											data-i18n="videoFilter"
-										></span>
+										<span class="tooltip-text-small" data-i18n="videoFilter"></span>
 									</div>
 								</legend>
 								<div style="text-align: center">
 									<label style="display: inline-block">
-										<input
-											type="checkbox"
-											name="filterMiniRe"
-											class="settings"
-										/>
+										<input type="checkbox" name="filterMiniRe" class="settings" />
 										<span data-i18n="mini"></span>
 									</label>
 									<label style="display: inline-block">
-										<input
-											type="checkbox"
-											name="filterMainRe"
-											class="settings"
-										/>
+										<input type="checkbox" name="filterMainRe" class="settings" />
 										<span data-i18n="noHome"></span>
 									</label>
 									<label style="display: inline-block">
-										<input
-											type="checkbox"
-											name="filterVideo"
-											class="settings"
-										/>
+										<input type="checkbox" name="filterVideo" class="settings" />
 										<span data-i18n="noVideo"></span>
 									</label>
 								</div>
 							</fieldset>
 							<label hidden>
-								<input
-									type="checkbox"
-									name="completedSettingsTutorial"
-									class="settings"
-								/>
+								<input type="checkbox" name="completedSettingsTutorial" class="settings" />
 								<span data-i18n="completedSettingsTutorial"></span>
 							</label>
 						</div>
@@ -1122,10 +895,7 @@
 						<div style="display: flex; flex-direction: column">
 							<redux style="margin: 5px 0 5px 0">
 								Features visibility
-								<div
-									class="tooltip"
-									style="right: 1px; font-weight: normal; font-family: unset"
-								>
+								<div class="tooltip" style="right: 1px; font-weight: normal; font-family: unset">
 									<span
 										class="tooltip-text"
 										style="font-weight: normal; transform: translateY(-5%)"
@@ -1134,219 +904,103 @@
 									</span>
 								</div>
 							</redux>
-							<div
-								style="
-									padding-top: 0;
-									padding-bottom: 0;
-									display: flex;
-									flex-basis: 100%;
-								"
-								class="hide"
-							>
-								<div
-									style="
-										display: flex;
-										width: 100%;
-										justify-content: center;
-										flex-wrap: wrap;
-									"
-									class="scrollable"
-								>
+							<div style="padding-top: 0; padding-bottom: 0; display: flex; flex-basis: 100%" class="hide">
+								<div style="display: flex; width: 100%; justify-content: center; flex-wrap: wrap" class="scrollable">
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideShorts"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideShorts" class="settings toggle" />
 										<span data-i18n-aria-label="hideShorts"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideRelatedVideoAgeRe"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideRelatedVideoAgeRe" class="settings toggle" />
 										<span data-i18n-aria-label="hideRelatedVideoAgeRe"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideAutoplayButton"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideAutoplayButton" class="settings toggle" />
 										<span data-i18n-aria-label="hideAutoplayButton"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideVoiceSearch"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideVoiceSearch" class="settings toggle" />
 										<span data-i18n-aria-label="hideVoiceSearch"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideCastButton"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideCastButton" class="settings toggle" />
 										<span data-i18n-aria-label="hideCastButton"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideJoinButton"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideJoinButton" class="settings toggle" />
 										<span data-i18n-aria-label="hideJoinButton"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideThanks"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideThanks" class="settings toggle" />
 										<span data-i18n-aria-label="hideThanks"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideDescriptionExtras"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideDescriptionExtras" class="settings toggle" />
 										<span data-i18n-aria-label="hideDescriptionExtras"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideVideoCategory"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideVideoCategory" class="settings toggle" />
 										<span data-i18n-aria-label="hideVideoCategory"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideChaptersInDescription"
-											class="settings toggle"
-										/>
-										<span
-											data-i18n-aria-label="hideChaptersInDescription"
-										></span>
+										<input type="checkbox" name="hideChaptersInDescription" class="settings toggle" />
+										<span data-i18n-aria-label="hideChaptersInDescription"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideChaptersInSearch"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideChaptersInSearch" class="settings toggle" />
 										<span data-i18n-aria-label="hideChaptersInSearch"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideCountryCode"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideCountryCode" class="settings toggle" />
 										<span data-i18n-aria-label="hideCountryCode"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideDislikes"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideDislikes" class="settings toggle" />
 										<span data-i18n-aria-label="hideDislikes"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideDownload"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideDownload" class="settings toggle" />
 										<span data-i18n-aria-label="hideDownload"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideHeatmap"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideHeatmap" class="settings toggle" />
 										<span data-i18n-aria-label="hideHeatmap"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideSurveys"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideSurveys" class="settings toggle" />
 										<span data-i18n-aria-label="hideSurveys"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideHomeChannelAvatars"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideHomeChannelAvatars" class="settings toggle" />
 										<span data-i18n-aria-label="hideHomeChannelAvatars"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideMixTopStack"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideMixTopStack" class="settings toggle" />
 										<span data-i18n-aria-label="hideMixTopStack"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideClickAnimations"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideClickAnimations" class="settings toggle" />
 										<span data-i18n-aria-label="hideClickAnimations"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideHashtags"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideHashtags" class="settings toggle" />
 										<span data-i18n-aria-label="hideHashtags"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideTicketShelf"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideTicketShelf" class="settings toggle" />
 										<span data-i18n-aria-label="hideTicketShelf"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideAISummary"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideAISummary" class="settings toggle" />
 										<span data-i18n-aria-label="hideAISummary"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideEndScreen"
-											class="settings toggle"
-										/>
+										<input type="checkbox" name="hideEndScreen" class="settings toggle" />
 										<span data-i18n-aria-label="hideEndScreen"></span>
 									</label>
 									<label class="toggle-label">
-										<input
-											type="checkbox"
-											name="hideExtraSearchCategories"
-											class="settings toggle"
-										/>
-										<span
-											data-i18n-aria-label="hideExtraSearchCategories"
-										></span>
+										<input type="checkbox" name="hideExtraSearchCategories" class="settings toggle" />
+										<span data-i18n-aria-label="hideExtraSearchCategories"></span>
 									</label>
 								</div>
 							</div>
@@ -1355,20 +1009,13 @@
 				</div>
 			</div>
 		</fieldset>
-		<div class="note">
-			Note: most settings require a page refresh to take effect.
-		</div>
+		<div class="note">Note: most settings require a page refresh to take effect.</div>
 		<div id="donate-message" style="text-align: center; font-size: 10.5px">
 			Feel free to support me. Thank you! <span class="pure">:)</span>
 			<br />
 		</div>
 		<div class="navigation">
-			<div
-				id="left-arrow"
-				class="nav-arrow"
-				style="transform: rotate(180deg)"
-				disabled
-			>
+			<div id="left-arrow" class="nav-arrow" style="transform: rotate(180deg)" disabled>
 				<svg height="48" viewBox="0 0 48 48" width="48">
 					<path d="M16 10v28l22-14z" />
 				</svg>

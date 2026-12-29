@@ -9,18 +9,12 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 
-const translations = JSON.parse(
-	fs.readFileSync(path.join(root, 'translations.json'), 'utf8')
-);
+const translations = JSON.parse(fs.readFileSync(path.join(root, 'translations.json'), 'utf8'));
 
 const browsers = ['Chrome', 'Firefox'];
 
 // Automatically discover available languages
-const languages = [
-	...new Set(
-		Object.values(translations).flatMap((entry) => Object.keys(entry))
-	),
-];
+const languages = [...new Set(Object.values(translations).flatMap((entry) => Object.keys(entry)))];
 
 for (const language of languages) {
 	const messages = {};
@@ -36,11 +30,7 @@ for (const language of languages) {
 
 		fs.mkdirSync(directory, { recursive: true });
 
-		fs.writeFileSync(
-			path.join(directory, 'messages.json'),
-			JSON.stringify(messages, null, 2) + '\n',
-			'utf8'
-		);
+		fs.writeFileSync(path.join(directory, 'messages.json'), JSON.stringify(messages, null, 2) + '\n', 'utf8');
 
 		console.log(`Generated ${browser}: ${language}`);
 	}

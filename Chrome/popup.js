@@ -11,20 +11,14 @@ githubButton.onclick = function () {
 	window.open('https://github.com/omnidevZero/YouTubeRedux');
 };
 
-let settingsElements = document.querySelectorAll(
-	'.settings:not(.slider-control)'
-);
+let settingsElements = document.querySelectorAll('.settings:not(.slider-control)');
 for (let i = 0; i < settingsElements.length; i++) {
 	settingsElements[i].addEventListener('change', function () {
 		if (
 			this.parentElement.nextElementSibling != null &&
-			this.parentElement.nextElementSibling.classList.contains(
-				'subsettings-container'
-			)
+			this.parentElement.nextElementSibling.classList.contains('subsettings-container')
 		) {
-			let subsettings = this.parentElement.nextElementSibling.querySelectorAll(
-				'.subsetting input[type="checkbox"]'
-			);
+			let subsettings = this.parentElement.nextElementSibling.querySelectorAll('.subsetting input[type="checkbox"]');
 			if (this.checked) {
 				subsettings.forEach((element) => {
 					element.removeAttribute('disabled');
@@ -40,23 +34,19 @@ for (let i = 0; i < settingsElements.length; i++) {
 	});
 }
 
-document
-	.querySelector('input[type="range"]')
-	.addEventListener('change', function () {
-		let inputControl = document.querySelector('.slider-control');
-		inputControl.value = this.value;
-		saveSettings();
-		changeGridWidth(this.value);
-	});
+document.querySelector('input[type="range"]').addEventListener('change', function () {
+	let inputControl = document.querySelector('.slider-control');
+	inputControl.value = this.value;
+	saveSettings();
+	changeGridWidth(this.value);
+});
 
-document
-	.querySelector('.slider-control')
-	.addEventListener('change', function () {
-		let slider = document.querySelector('input[type="range"]');
-		slider.value = this.value;
-		saveSettings();
-		changeGridWidth(this.value);
-	});
+document.querySelector('.slider-control').addEventListener('change', function () {
+	let slider = document.querySelector('input[type="range"]');
+	slider.value = this.value;
+	saveSettings();
+	changeGridWidth(this.value);
+});
 
 //navigation buttons
 document.querySelector('#right-arrow').addEventListener('click', function () {
@@ -65,21 +55,14 @@ document.querySelector('#right-arrow').addEventListener('click', function () {
 	}
 
 	document.querySelector('#left-arrow').removeAttribute('disabled');
-	let currentActivePage = document
-		.querySelector('#all-pages')
-		.getAttribute('active-page');
-	document
-		.querySelector('#all-pages')
-		.setAttribute('active-page', ++currentActivePage);
-	document.querySelector('#all-pages').style =
-		`transform: translateX(-${(currentActivePage - 1) * 100}%)`;
+	let currentActivePage = document.querySelector('#all-pages').getAttribute('active-page');
+	document.querySelector('#all-pages').setAttribute('active-page', ++currentActivePage);
+	document.querySelector('#all-pages').style = `transform: translateX(-${(currentActivePage - 1) * 100}%)`;
 
 	if (currentActivePage >= 3) {
 		document.querySelector('#right-arrow').setAttribute('disabled', '');
 		if (!currentSettings.completedSettingsTutorial) {
-			document.querySelector(
-				"input[name='completedSettingsTutorial']"
-			).checked = true;
+			document.querySelector("input[name='completedSettingsTutorial']").checked = true;
 			this.classList.remove('glow');
 			saveSettings();
 		}
@@ -92,14 +75,9 @@ document.querySelector('#left-arrow').addEventListener('click', function () {
 	}
 
 	document.querySelector('#right-arrow').removeAttribute('disabled');
-	let currentActivePage = document
-		.querySelector('#all-pages')
-		.getAttribute('active-page');
-	document
-		.querySelector('#all-pages')
-		.setAttribute('active-page', --currentActivePage);
-	document.querySelector('#all-pages').style =
-		`transform: translateX(-${(currentActivePage - 1) * 100}%)`;
+	let currentActivePage = document.querySelector('#all-pages').getAttribute('active-page');
+	document.querySelector('#all-pages').setAttribute('active-page', --currentActivePage);
+	document.querySelector('#all-pages').style = `transform: translateX(-${(currentActivePage - 1) * 100}%)`;
 
 	if (currentActivePage <= 1) {
 		document.querySelector('#left-arrow').setAttribute('disabled', '');
@@ -107,36 +85,32 @@ document.querySelector('#left-arrow').addEventListener('click', function () {
 });
 
 //font selection
-document
-	.querySelector('select[name="titleFontValue"]')
-	.addEventListener('change', function () {
-		if (this.querySelector('option:last-child').selected) {
-			let fontChoice = prompt(
-				'Enter your custom font name.\nTo reset it change to another value and then back to custom.',
-				"'Times New Roman'"
-			);
-			if (fontChoice != null) {
-				this.querySelector('option:last-child').value = fontChoice;
-				saveSettings();
-			}
+document.querySelector('select[name="titleFontValue"]').addEventListener('change', function () {
+	if (this.querySelector('option:last-child').selected) {
+		let fontChoice = prompt(
+			'Enter your custom font name.\nTo reset it change to another value and then back to custom.',
+			"'Times New Roman'"
+		);
+		if (fontChoice != null) {
+			this.querySelector('option:last-child').value = fontChoice;
+			saveSettings();
 		}
-	});
+	}
+});
 
 //custom small player size
-document
-	.querySelector('select[name="smallPlayerWidth"]')
-	.addEventListener('change', function () {
-		if (this.querySelector('option:last-child').selected) {
-			let sizeChoice = prompt(
-				'Enter your custom player height in pixels (width will be automatically adjusted).\nTo reset it change to another value and then back to custom.',
-				'900'
-			);
-			if (sizeChoice != null) {
-				this.querySelector('option:last-child').value = sizeChoice;
-				saveSettings();
-			}
+document.querySelector('select[name="smallPlayerWidth"]').addEventListener('change', function () {
+	if (this.querySelector('option:last-child').selected) {
+		let sizeChoice = prompt(
+			'Enter your custom player height in pixels (width will be automatically adjusted).\nTo reset it change to another value and then back to custom.',
+			'900'
+		);
+		if (sizeChoice != null) {
+			this.querySelector('option:last-child').value = sizeChoice;
+			saveSettings();
 		}
-	});
+	}
+});
 
 //logo preview
 document.querySelectorAll('label.logo-label').forEach((element) => {
@@ -179,8 +153,7 @@ document.querySelector('#export-config').addEventListener('click', () => {
 function saveSettings() {
 	let newSettings = {};
 	//save slider
-	newSettings[document.querySelector('input[type="range"]').name] =
-		document.querySelector('input[type="range"]').value;
+	newSettings[document.querySelector('input[type="range"]').name] = document.querySelector('input[type="range"]').value;
 
 	//save checkboxes
 	let itemsCheck = document.querySelectorAll('input[type="checkbox"]');
@@ -203,9 +176,7 @@ function saveSettings() {
 	}
 
 	//save logo radio buttons
-	let logo = document.querySelectorAll(
-		'input[type="radio"][name="classicLogoChoice"]'
-	);
+	let logo = document.querySelectorAll('input[type="radio"][name="classicLogoChoice"]');
 	for (let i = 0; i < logo.length; i++) {
 		if (logo[i].checked) {
 			newSettings[logo[i].name] = logo[i].value;
@@ -223,24 +194,15 @@ function saveSettings() {
 }
 
 function changeGridWidth() {
-	if (
-		globalURL == 'https://www.youtube.com/' ||
-		globalURL == 'http://www.youtube.com/'
-	) {
+	if (globalURL == 'https://www.youtube.com/' || globalURL == 'http://www.youtube.com/') {
 		chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
 			chrome.scripting.executeScript({
 				target: { tabId: tabs[0].id },
 				function: () => {
 					chrome.storage.sync.get(['reduxSettings'], function (result) {
 						if (result) {
-							let styleItem = document.querySelector(
-								'#primary > ytd-rich-grid-renderer #contents'
-							);
-							styleItem.style.setProperty(
-								'--ytd-rich-grid-items-per-row',
-								result.reduxSettings.gridItems,
-								'important'
-							);
+							let styleItem = document.querySelector('#primary > ytd-rich-grid-renderer #contents');
+							styleItem.style.setProperty('--ytd-rich-grid-items-per-row', result.reduxSettings.gridItems, 'important');
 						}
 					});
 				},
@@ -256,8 +218,7 @@ function getSettings() {
 	let itemsCheck = document.querySelectorAll('input[type="checkbox"]');
 
 	//set slider
-	document.querySelector('input[type="range"]').value =
-		currentSettings.gridItems;
+	document.querySelector('input[type="range"]').value = currentSettings.gridItems;
 	document.querySelector('.slider-control').value = currentSettings.gridItems;
 	//set checkboxes
 	for (let i = 0; i < itemsCheck.length; i++) {
@@ -269,38 +230,24 @@ function getSettings() {
 	}
 	//set selects
 	document.querySelector('select[name="smallPlayerWidth"]').value =
-		currentSettings.smallPlayerWidth == undefined
-			? 853
-			: currentSettings.smallPlayerWidth;
+		currentSettings.smallPlayerWidth == undefined ? 853 : currentSettings.smallPlayerWidth;
 	if (document.querySelector('select[name="smallPlayerWidth"]').value == '')
 		document.querySelector('select[name="smallPlayerWidth"]').value = 'Custom';
 	document.querySelector('select[name="titleFontValue"]').value =
-		currentSettings.titleFontValue == undefined
-			? 'Arial'
-			: currentSettings.titleFontValue;
+		currentSettings.titleFontValue == undefined ? 'Arial' : currentSettings.titleFontValue;
 	if (document.querySelector('select[name="titleFontValue"]').value == '')
 		document.querySelector('select[name="titleFontValue"]').value = 'Custom';
 	//set radio buttons
-	document.querySelector(
-		`input[type="radio"][value="${currentSettings.favicon}"]`
-	).checked = true;
-	document.querySelector(
-		`input[type="radio"][value="${currentSettings.classicLogoChoice}"]`
-	).checked = true;
+	document.querySelector(`input[type="radio"][value="${currentSettings.favicon}"]`).checked = true;
+	document.querySelector(`input[type="radio"][value="${currentSettings.classicLogoChoice}"]`).checked = true;
 	//uncheck subsettings
-	let settingsElements = document.querySelectorAll(
-		'.settings:not(.slider-control)'
-	);
+	let settingsElements = document.querySelectorAll('.settings:not(.slider-control)');
 	for (let i = 0; i < settingsElements.length; i++) {
 		if (
 			settingsElements[i].parentElement.nextElementSibling != null &&
-			settingsElements[i].parentElement.nextElementSibling.classList.contains(
-				'subsettings-container'
-			)
+			settingsElements[i].parentElement.nextElementSibling.classList.contains('subsettings-container')
 		) {
-			let subsettings = settingsElements[
-				i
-			].parentElement.nextElementSibling.querySelectorAll(
+			let subsettings = settingsElements[i].parentElement.nextElementSibling.querySelectorAll(
 				'.subsetting input[type="checkbox"]'
 			);
 			if (settingsElements[i].checked) {
@@ -322,9 +269,7 @@ function setPopupState() {
 }
 
 function calculateSizeOptions() {
-	let options = document.querySelectorAll(
-		'select[name="smallPlayerWidth"] option'
-	);
+	let options = document.querySelectorAll('select[name="smallPlayerWidth"] option');
 	options.forEach((element) => {
 		if (element.value == 'Custom') {
 			element.innerText = `Custom...`; //fixed at 16:9
